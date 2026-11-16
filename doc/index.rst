@@ -5,8 +5,7 @@ bb-runtimes documentation
 
 This documentation covers the bb-runtimes repository, including
 ``rts_prebuilder`` and ``bb_runtimes_targets_gen``. The overview and guides
-explain how the packages work together. The API reference documents only
-``rts_prebuilder``.
+explain how the packages work together. Each package has its own API reference.
 
 .. toctree::
    :maxdepth: 2
@@ -31,3 +30,9 @@ explain how the packages work together. The API reference documents only
    api/end_users_api
    api/extenders_api
    api/builders_api
+
+.. toctree::
+   :maxdepth: 2
+   :caption: bb_runtimes_targets_gen API
+
+   api/bb_runtimes_targets_gen

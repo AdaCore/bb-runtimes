@@ -53,6 +53,8 @@ the [user guide](https://bb-runtimes.readthedocs.io/en/latest/user_guides/end_us
 
 ## Developer guide
 
+Start with the [manual’s introduction](https://bb-runtimes.readthedocs.io/en/latest/overview/1_functional.html).
+
 The developer guides address two questions:
 
 * [How do I extend target definitions for my board, CPU, or platform?](https://bb-runtimes.readthedocs.io/en/latest/user_guides/extending_with_your_own_target.html)
@@ -66,7 +68,4 @@ The developer guides address two questions:
 * [How do I set up my own runtime generator from scratch?](https://bb-runtimes.readthedocs.io/en/latest/user_guides/concrete_infrastructure_builders.html)
   Advanced usage only. Before proceeding, reconsider whether extending an
   existing target definition meets your needs.
-
-For an overview of the project, start with the
-[introduction](https://bb-runtimes.readthedocs.io/en/latest/overview/1_functional.html).
 

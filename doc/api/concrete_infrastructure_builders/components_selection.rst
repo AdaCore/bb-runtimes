@@ -25,11 +25,14 @@ function's answer alone.
 
 There is no profile-selector component on the tree.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
-   One components factory per base profile: ``no_profile_components``,
-   ``light_components``, ``light_tasking_components``, ``embedded_components``.
+   One components factory per base profile:
+   :func:`~bb_runtimes_targets_gen.concrete_infrastructure.profile_components.no_profile_components`,
+   :func:`~bb_runtimes_targets_gen.concrete_infrastructure.profile_components.light_components`,
+   :func:`~bb_runtimes_targets_gen.concrete_infrastructure.profile_components.light_tasking_components`,
+   :func:`~bb_runtimes_targets_gen.concrete_infrastructure.profile_components.embedded_components`.
    Each returns the flat set for that runtime:
 
    .. code-block:: python

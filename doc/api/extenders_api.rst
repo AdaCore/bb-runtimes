@@ -6,8 +6,7 @@ rts_prebuilder API for concrete infrastructure extenders
 
 This section documents the ``rts_prebuilder`` contracts for target definitions:
 the component and target base classes, profiles, loaders, and source-file types.
-Concrete classes and factories from ``bb_runtimes_targets_gen`` are
-infrastructure-specific examples, rather than part of this API. See
+See :doc:`bb_runtimes_targets_gen` for the concrete classes and factories and
 :doc:`../user_guides/extending_with_your_own_target` for usage instructions.
 
 .. automodule:: rts_prebuilder.abstract_infrastructure

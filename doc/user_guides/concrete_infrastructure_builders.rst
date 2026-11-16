@@ -12,8 +12,8 @@ meets your needs. See
 :doc:`extending_with_your_own_target` for that approach. A new generator requires
 you to maintain its component catalog, profile selection and source resolution.
 
-Read :doc:`../overview/3_architecture` alongside this guide to understand the
-contracts your infrastructure must implement.
+For an overview of how the packages work together, see
+:doc:`../overview/3_architecture`.
 
 .. admonition:: Other guides
    :class: routing-box
@@ -84,7 +84,7 @@ selection layer (Step 4).
    ``contribute``, but only for the paths that board alone brings. The components
    here are shared building blocks, picked per profile.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
    One class per component, grouped by theme in the source tree:
@@ -219,16 +219,18 @@ and fill in whatever is constant across your targets.
 Extenders then inherit from your base and supply only ``name``, ``target`` and
 ``profiles``, plus their board-specific sources.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
    Two levels of base class:
 
-   * ``Target(AbstractTarget)``: the generic one. The ``runtime.xml`` generator is
-     registered on the engine interface rather than on the target, and profiles
-     are declared per board with the factory helpers.
-   * ``DFBBTarget(Target)``: the bareboard variant, filling ``platform="bb"`` plus
-     FPU and timer defaults.
+   * :class:`~bb_runtimes_targets_gen.concrete_infrastructure.target.Target`
+     extends :class:`~rts_prebuilder.abstract_infrastructure.AbstractTarget`.
+     The engine interface registers the ``runtime.xml`` generator. Each board
+     declares its profiles with the factory helpers.
+   * :class:`~bb_runtimes_targets_gen.concrete_infrastructure.target.DFBBTarget`
+     extends :class:`~bb_runtimes_targets_gen.concrete_infrastructure.target.Target`
+     with ``platform="bb"`` and defaults for the FPU and timer.
 
    The split into two levels, and which defaults sit at which level, are that
    infrastructure's choices.

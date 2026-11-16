@@ -5,33 +5,43 @@ Extending with Your Own Target
 ===============================
 
 This guide explains how to extend target definitions for your board, CPU or
-platform, reusing an infrastructure's components and source repositories.
-Keep your extension's target definitions and sources in your own project.
-The guide is self-contained. For the architecture of the repository and both
-Python packages, see :doc:`../overview/3_architecture`.
+platform. You can reuse the components and source repositories of your
+concrete infrastructure.
 
-Two packages are in play, and the difference matters on every page here.
-``rts_prebuilder`` gives you the base classes and the registration verbs. Your
-infrastructure gives you a pre-filled target base, the profile factories, and the
-component catalog to compose from. The
-:doc:`rts_prebuilder API reference <../api/extenders_api>` documents the base
-contracts. Consult your infrastructure's documentation for its concrete
-classes and factories.
+.. admonition:: In ``bb_runtimes_targets_gen``
+   :class: bb-runtimes-specific
 
-This guide carries what a component may register, what a target declares and
-what a loader owns, and says what each call is for. The API pages carry the
-signature, the arguments and what each one raises:
+   If your concrete infrastructure is ``bb_runtimes_targets_gen``, use the
+   `bb-runtimes extender template
+   <https://github.com/zakaria1193-adacore/bb-runtimes-extender-template>`_
+   as a starting point.
+
+   .. note::
+
+      In the future, the template repository might move to the
+      `AdaCore organization <https://github.com/AdaCore>`_.
+
+For the architecture of the repository and both Python packages, see
+:doc:`../overview/3_architecture`. Read that chapter before you extend a target.
+
+This guide gives a quick review of the basic concepts.
+``rts_prebuilder`` gives you the base classes and the registration verbs.
+Your infrastructure (such as ``bb_runtimes_targets_gen``) supplies profile
+factories and a component catalog. The
+:doc:`rts_prebuilder API reference <../api/extenders_api>`
+documents the base contracts.
 
 * :doc:`../api/concrete_infrastructure_extenders/components` — the
   registrations, on
   :class:`~rts_prebuilder.abstract_infrastructure.SourcesAndFlagsComponent`.
-* :doc:`../api/concrete_infrastructure_extenders/target_definition` — the
-  properties a target declares, on
-  :class:`~rts_prebuilder.abstract_infrastructure.AbstractTarget`.
-  ``AbstractTarget`` derives from
-  :class:`~rts_prebuilder.abstract_infrastructure.SourcesAndFlagsComponent`, so
-  a target is also a component: it depends on other components and registers
-  its own sources and switches, with the same calls as the bullet above.
+  A component can contribute source files, switches, loaders, and source
+  search paths. It can also pull in other components as dependencies.
+* :class:`~rts_prebuilder.abstract_infrastructure.AbstractTarget` is the main
+  definition the prebuilder uses to generate a runtime. It derives from
+  ``SourcesAndFlagsComponent`` and usually declares other components as
+  dependencies. A target is a special component because its attributes and
+  methods describe the platform and the profiles it offers. Components can
+  use those details to select sources and switches for the target.
 * :doc:`../api/concrete_infrastructure_extenders/source_files` — the value types
   those calls take and return:
   :class:`~rts_prebuilder.abstract_infrastructure.SourceFile`,
@@ -42,6 +52,17 @@ signature, the arguments and what each one raises:
   :class:`~rts_prebuilder.abstract_infrastructure.Profile` a target offers.
 * :doc:`../api/base_types` — the shared aliases and value sets the signatures
   use.
+
+.. admonition:: In ``bb_runtimes_targets_gen``
+   :class: bb-runtimes-specific
+
+   A concrete infrastructure can provide a specialized base class with
+   defaults and features of its own. For example, ``bb_runtimes_targets_gen``
+   provides :class:`~bb_runtimes_targets_gen.concrete_infrastructure.target.Target`
+   with default build switches and a build script template. Its
+   :class:`~bb_runtimes_targets_gen.concrete_infrastructure.target.DFBBTarget`
+   subclass adds bareboard, FPU, and timer defaults.
+   See :ref:`how to define a target <extenders_step_target>`.
 
 .. admonition:: Other guides
    :class: routing-box
@@ -61,10 +82,11 @@ Prerequisites
   ``EngineToInfrastructureInterface`` (see
   :doc:`concrete_infrastructure_builders` if you need to create one).
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
-   Your extension can reuse the ``bb_runtimes_targets_gen`` engine interface,
+   Your extension can reuse the
+   :data:`~bb_runtimes_targets_gen.concrete_infrastructure.engine_interface.engine_interface`,
    target bases, profile factories and components. Supply your source directories
    with ``--source-search-path``. See :ref:`how the resolver finds sources <source-path-resolution>`.
    Register your target instances from your own entry point, as described in
@@ -378,7 +400,7 @@ listed in full on
    :class:`~rts_prebuilder.abstract_infrastructure.IncompatibleComponent`. That
    reports a selection bug and stops the run. It is not a way to opt out.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
    An arch-level component shared by every aarch64 target of that
@@ -428,14 +450,17 @@ Inherit from :class:`~rts_prebuilder.abstract_infrastructure.AbstractTarget`, or
 much more commonly, from a pre-filled subclass your infrastructure ships. The
 examples below call that base ``MyInfraTarget``.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
-   That infrastructure ships two bases. ``Target`` holds what every bb-runtimes
-   target shares: the build and prebuild scripts, the link spec file, the default
-   switches component. ``DFBBTarget`` derives from it for bare-metal boards with
-   a single and double precision FPU, so it also fills ``platform`` and the FPU
-   properties. OS targets start from ``Target``, boards from ``DFBBTarget``.
+   :class:`~bb_runtimes_targets_gen.concrete_infrastructure.target.Target`
+   holds what every bb-runtimes target shares: the build and prebuild scripts,
+   the link spec file, and the default switches component. OS targets start
+   from this base.
+
+   :class:`~bb_runtimes_targets_gen.concrete_infrastructure.target.DFBBTarget`
+   derives from it for bare-metal boards with single- and double-precision
+   FPU support. It also fills ``platform`` and the FPU properties.
 
 The abstract members
 --------------------
@@ -583,7 +608,7 @@ attributes and components, through the engine interface. A target that ships a
 hand-maintained one declares it as data, through whatever attribute the
 infrastructure exposes for it.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
    A family target, which composes the arch component, states the hardware facts
@@ -728,7 +753,7 @@ first. See :ref:`infrastructure_registration`.
 
 Your extension's entry point registers the target instances it exposes.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
    The shipped command-line entry points expose the built-in
@@ -837,10 +862,13 @@ yields the variant names and instantiates a target for one of them, and register
 it with the CLI alongside plain targets. The members to fill are on
 :doc:`../api/concrete_infrastructure_extenders/target_generators`.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
-   ``targets/arm/generators.py`` holds the STM32, SAM and RP2040 generators.
+   For a small number of variants, register target instances directly.
+   The ARM package registers a ``Zynq7000`` instance. The RISC-V package
+   registers two ``PolarFireSOC`` instances, one with ``smp=False`` and one
+   with ``smp=True``.
 
 Next steps
 ==========
