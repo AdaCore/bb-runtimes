@@ -17,8 +17,8 @@ class CtorsDtors(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-libc.ads",
-            "s-libc.adb",
+            "hie/s-libc.ads",
+            "hie/s-libc.adb",
         )
 
 
@@ -26,7 +26,7 @@ class CtorsDtorsC(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-liinfi__c.adb",
+            "hie/s-liinfi__c.adb",
         )
 
 
@@ -34,5 +34,5 @@ class CtorsDtorsDefault(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-liinfi.adb",
+            "hie/s-liinfi.adb",
         )

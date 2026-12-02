@@ -25,14 +25,14 @@ class GnarlVx7r2Cert(SourcesAndFlagsComponent):
         self.add_gnarl_sources(
             "libgnarl/a-reatim.ads",
             "libgnarl/a-reatim.adb",
-            "s-taprop__raven-cert.ads",
-            "s-taprop__vxworks7cert.adb",
-            "s-tpopsp__vxworks7-cert-tls.adb",
-            "s-taspri__raven-vxworks.ads",
-            "s-multip__raven-default.ads",
-            "s-musplo.adb",
-            "s-osinte__vxworks-light-tasking.ads",
-            "s-osinte__vxworks-light-tasking.adb",
+            "hie/s-taprop__raven-cert.ads",
+            "hie/s-taprop__vxworks7cert.adb",
+            "hie/s-tpopsp__vxworks7-cert-tls.adb",
+            "hie/s-taspri__raven-vxworks.ads",
+            "hie/s-multip__raven-default.ads",
+            "hie/s-musplo.adb",
+            "hie/s-osinte__vxworks-light-tasking.ads",
+            "hie/s-osinte__vxworks-light-tasking.adb",
             "libgnarl/s-tpobmu.adb",
             "clexco.c",
             "initflt.c",
@@ -42,13 +42,13 @@ class GnarlVx7r2Cert(SourcesAndFlagsComponent):
         match target.platform_variant:
             case "rtp":
                 self.add_gnarl_sources(
-                    "s-vxwext__light-tasking-rtp.ads",
-                    "s-vxwext__light-tasking-rtp.adb",
+                    "hie/s-vxwext__light-tasking-rtp.ads",
+                    "hie/s-vxwext__light-tasking-rtp.adb",
                 )
             case "kernel":
                 self.add_gnarl_sources(
-                    "s-vxwext__light-tasking.ads",
-                    "s-vxwext__light-tasking.adb",
+                    "hie/s-vxwext__light-tasking.ads",
+                    "hie/s-vxwext__light-tasking.adb",
                     "ivec.c",
                 )
             case _:

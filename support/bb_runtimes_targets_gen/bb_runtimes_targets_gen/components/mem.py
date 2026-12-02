@@ -17,12 +17,12 @@ class Mem(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-memcom.ads",
-            "s-memcom.adb",
+            "hie/s-memcom.ads",
+            "hie/s-memcom.adb",
             "hie/s-memcop.ads",
-            "s-memmov.ads",
-            "s-memset.ads",
-            "s-memset.adb",
+            "hie/s-memmov.ads",
+            "hie/s-memset.ads",
+            "hie/s-memset.adb",
         )
 
 
@@ -30,9 +30,9 @@ class MemNoCheri(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-memtyp.ads",
-            "s-memcop.adb",
-            "s-memmov.adb",
+            "hie/s-memtyp.ads",
+            "hie/s-memcop.adb",
+            "hie/s-memmov.adb",
         )
 
 
@@ -40,7 +40,7 @@ class MemCheri(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-memtyp__cheri.ads",
-            "s-memcop__cheri.adb",
-            "s-memmov__cheri.adb",
+            "hie/s-memtyp__cheri.ads",
+            "hie/s-memcop__cheri.adb",
+            "hie/s-memmov__cheri.adb",
         )

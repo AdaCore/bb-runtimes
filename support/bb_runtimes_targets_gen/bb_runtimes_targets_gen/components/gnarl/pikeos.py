@@ -28,38 +28,38 @@ class GnarlPikeos(SourcesAndFlagsComponent):
 
         self.add_gnarl_sources(
             "hie/s-inttyp.ads",
-            "a-interr.ads",
-            "a-interr__raven.adb",
+            "libgnarl/a-interr.ads",
+            "hie/a-interr__raven.adb",
             "hie/a-reatim.ads",
             "hie/a-reatim.adb",
-            "a-textio__pikeos.adb",
-            "s-interr__raven.ads",
-            "s-multip__raven-default.ads",
-            "s-musplo.adb",
+            "hie/a-textio__pikeos.adb",
+            "hie/s-interr__raven.ads",
+            "hie/s-multip__raven-default.ads",
+            "hie/s-musplo.adb",
             "hie/s-taprop.ads",
-            "s-taprop__pikeos.adb",
-            "s-taspri__pikeos.ads",
+            "hie/s-taprop__pikeos.adb",
+            "hie/s-taspri__pikeos.ads",
             "libgnarl/s-tpobmu.adb",
         )
 
         match target.platform_variant:
             case "pikeos3":
                 self.add_gnarl_sources(
-                    "s-interr__pikeos3.adb",
-                    "s-osinte__pikeos3.ads",
-                    "s-osinte__pikeos3.adb",
+                    "hie/s-interr__pikeos3.adb",
+                    "hie/s-osinte__pikeos3.ads",
+                    "hie/s-osinte__pikeos3.adb",
                 )
             case "pikeos4":
                 self.add_gnarl_sources(
-                    "s-interr__pikeos4.adb",
-                    "s-osinte__pikeos4.ads",
-                    "s-osinte__pikeos4.adb",
+                    "hie/s-interr__pikeos4.adb",
+                    "hie/s-osinte__pikeos4.ads",
+                    "hie/s-osinte__pikeos4.adb",
                 )
             case "pikeos4.2" | "pikeos5":
                 self.add_gnarl_sources(
-                    "s-interr__pikeos4.adb",
-                    "s-osinte__pikeos4.ads",
-                    "s-osinte__p4ext.adb",
+                    "hie/s-interr__pikeos4.adb",
+                    "hie/s-osinte__pikeos4.ads",
+                    "hie/s-osinte__p4ext.adb",
                 )
             case _:
                 raise ValueError(f"Unknown PikeOS version: {target.platform_variant}")

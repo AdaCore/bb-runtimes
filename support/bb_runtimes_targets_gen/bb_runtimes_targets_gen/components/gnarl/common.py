@@ -17,27 +17,27 @@ class GnarlCommon(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnarl_sources(
-            "a-retide.ads",
-            "a-retide__raven.adb",
-            "a-sytaco__xi.ads",
-            "a-sytaco__xi.adb",
-            "a-taside.ads",
-            "a-taside__raven.adb",
+            "libgnarl/a-retide.ads",
+            "hie/a-retide__raven.adb",
+            "hie/a-sytaco__xi.ads",
+            "hie/a-sytaco__xi.adb",
+            "libgnarl/a-taside.ads",
+            "hie/a-taside__raven.adb",
             "hie/a-taster.ads",
             "hie/a-taster.adb",
-            "s-mufalo.ads",
-            "s-mufalo.adb",
-            "s-musplo.ads",
-            "s-taprob__raven.ads",
-            "s-taprob__raven.adb",
-            "s-tarest.ads",
+            "hie/s-mufalo.ads",
+            "hie/s-mufalo.adb",
+            "hie/s-musplo.ads",
+            "hie/s-taprob__raven.ads",
+            "hie/s-taprob__raven.adb",
+            "libgnarl/s-tarest.ads",
             "hie/s-tarest.adb",
-            "s-tasdeb__xi.ads",
-            "s-tasdeb__raven.adb",
-            "s-tasinf.ads",
-            "s-tasinf.adb",
-            "s-tasres.ads",
-            "s-tpobmu.ads",
+            "hie/s-tasdeb__xi.ads",
+            "hie/s-tasdeb__raven.adb",
+            "libgnarl/s-tasinf.ads",
+            "libgnarl/s-tasinf.adb",
+            "libgnarl/s-tasres.ads",
+            "libgnarl/s-tpobmu.ads",
         )
 
 
@@ -53,5 +53,5 @@ class GnarlCommonCheri(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnarl_sources(
-            "s-taskin__cheri.adb",
+            "hie/s-taskin__cheri.adb",
         )

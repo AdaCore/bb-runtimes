@@ -85,8 +85,9 @@ class SearchPathsResolutionStep(AbstractResolutionStep):
 
 
 class GnatDirManifestResolutionStep(AbstractResolutionStep):
-    """Resolve manifest-listed root files in GNAT source checkouts for internal
-    AdaCore codebases.
+    """
+    Resolution step that checks if a path exists in GNAT directory manifest.
+    This step handles files that are listed in the GNAT manifest file.
     """
 
     @override
@@ -120,8 +121,9 @@ class GnatDirManifestResolutionStep(AbstractResolutionStep):
 
 
 class GnatDirLibsResolutionStep(AbstractResolutionStep):
-    """Resolve library files in GNAT source checkouts for internal AdaCore
-    codebases, rejecting ambiguous bare filenames.
+    """
+    Resolution step that checks if a file exists in GNAT runtime library directories.
+    This step handles files in hie, libgnarl, and libgnat subdirectories.
     """
 
     @override
@@ -131,29 +133,22 @@ class GnatDirLibsResolutionStep(AbstractResolutionStep):
         gnatdir = get_gnatdir()
         lib_dirs = ("hie", "libgnarl", "libgnat")
 
+        # Check if path starts with one of the library directories
         if not gnatdir or not unresolved_src_path.parts:
             return None, "No GNAT dir configured or empty path"
 
-        if len(unresolved_src_path.parts) == 1:
-            candidates = [gnatdir / d / unresolved_src_path for d in lib_dirs]
-        elif unresolved_src_path.parts[0] in lib_dirs:
-            candidates = [gnatdir / unresolved_src_path]
-        else:
+        if unresolved_src_path.parts[0] not in lib_dirs:
             return None, "Path does not start with GNAT lib dir (hie/libgnarl/libgnat)"
 
-        matches = [path for path in candidates if path.is_file()]
-        if len(matches) > 1:
-            paths = ", ".join(str(path.relative_to(gnatdir)) for path in matches)
-            raise ValueError(
-                f"Ambiguous GNAT source {unresolved_src_path}: {paths}. "
-                "Specify its library directory."
-            )
-        if matches:
+        # Construct and verify the path
+        resolved_path = gnatdir / unresolved_src_path
+        if resolved_path.exists():
             return (
-                matches[0],
+                resolved_path,
                 "File was found in GNAT runtime libs (hie/libgnarl/libgnat)",
             )
-        return None, "File expected in GNAT libs but not found on disk"
+        else:
+            return None, "File expected in GNAT libs but not found on disk"
 
 
 class GccDirResolutionStep(AbstractResolutionStep):

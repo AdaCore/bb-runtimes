@@ -17,8 +17,8 @@ class ValueChar(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-valcha.ads",
-            "s-valcha.adb",
+            "libgnat/s-valcha.ads",
+            "libgnat/s-valcha.adb",
         )
 
 
@@ -26,6 +26,6 @@ class ValueWideChar(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-valwch.ads",
-            "s-valwch.adb",
+            "libgnat/s-valwch.ads",
+            "libgnat/s-valwch.adb",
         )

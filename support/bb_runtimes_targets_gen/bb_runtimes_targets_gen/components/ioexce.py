@@ -17,5 +17,5 @@ class Ioexce(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "a-ioexce.ads",
+            "libgnat/a-ioexce.ads",
         )

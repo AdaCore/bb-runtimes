@@ -20,16 +20,16 @@ class GnarlAarch64(SourcesAndFlagsComponent):
         match platform:
             case "linux":
                 self.add_gnarl_sources(
-                    "s-oscons__linux-aarch64.ads",
-                    "s-parame__aarch64-linux.adb",
+                    "hie/s-oscons__linux-aarch64.ads",
+                    "libgnat/s-parame__aarch64-linux.adb",
                 )
             case "qnx":
                 self.add_gnarl_sources(
-                    "s-oscons__qnx-aarch64.ads",
+                    "hie/s-oscons__qnx-aarch64.ads",
                 )
             case "vx7r2cert":
                 self.add_gnarl_sources(
-                    "s-vxwork__aarch64.ads",
+                    "libgnarl/s-vxwork__aarch64.ads",
                 )
 
 
@@ -40,7 +40,7 @@ class GnarlArm(SourcesAndFlagsComponent):
         match platform:
             case "vx7r2cert":
                 self.add_gnarl_sources(
-                    "s-vxwork__arm.ads",
+                    "libgnarl/s-vxwork__arm.ads",
                 )
 
 
@@ -51,7 +51,7 @@ class GnarlPpc(SourcesAndFlagsComponent):
         match platform:
             case "vx7r2cert":
                 self.add_gnarl_sources(
-                    "s-vxwork__ppc.ads",
+                    "libgnarl/s-vxwork__ppc.ads",
                 )
 
 
@@ -62,12 +62,12 @@ class GnarlX86(SourcesAndFlagsComponent):
         match platform:
             case "linux":
                 self.add_gnarl_sources(
-                    "s-oscons__linux-x86.ads",
+                    "hie/s-oscons__linux-x86.ads",
                     "libgnat/s-parame.adb",
                 )
             case "vx7r2cert":
                 self.add_gnarl_sources(
-                    "s-vxwork__x86.ads",
+                    "libgnarl/s-vxwork__x86.ads",
                 )
 
 
@@ -78,10 +78,10 @@ class GnarlX8664(SourcesAndFlagsComponent):
         match platform:
             case "linux":
                 self.add_gnarl_sources(
-                    "s-oscons__linux-x86_64.ads",
+                    "hie/s-oscons__linux-x86_64.ads",
                     "libgnat/s-parame.adb",
                 )
             case "vx7r2cert":
                 self.add_gnarl_sources(
-                    "s-vxwork__x86.ads",
+                    "libgnarl/s-vxwork__x86.ads",
                 )

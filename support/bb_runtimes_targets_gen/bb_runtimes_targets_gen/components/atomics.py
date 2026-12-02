@@ -26,9 +26,9 @@ class Atomics(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-atopri.adb",
-            "s-atocou__builtin.adb",
-            "s-atocou.ads",
+            "libgnat/s-atopri.adb",
+            "libgnat/s-atocou__builtin.adb",
+            "libgnat/s-atocou.ads",
         )
 
 
@@ -36,7 +36,7 @@ class Atomics32(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-atopri__32.ads",
+            "libgnat/s-atopri__32.ads",
         )
 
 
@@ -44,5 +44,5 @@ class Atomics64(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-atopri.ads",
+            "libgnat/s-atopri.ads",
         )

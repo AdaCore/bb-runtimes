@@ -17,6 +17,6 @@ class ValueBoolean(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "s-valboo.ads",
-            "s-valboo.adb",
+            "libgnat/s-valboo.ads",
+            "libgnat/s-valboo.adb",
         )

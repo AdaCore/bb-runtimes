@@ -20,7 +20,7 @@ class GnarlSpinlockGcc(SourcesAndFlagsComponent):
         match platform:
             case "bb":
                 self.add_gnarl_sources(
-                    "s-musplo.adb",
+                    "hie/s-musplo.adb",
                 )
 
 
@@ -31,5 +31,5 @@ class GnarlSpinlockLeon(SourcesAndFlagsComponent):
         match platform:
             case "bb":
                 self.add_gnarl_sources(
-                    "s-musplo__leon.adb",
+                    "hie/s-musplo__leon.adb",
                 )
