@@ -30,6 +30,8 @@ from .prebuild_driver import RuntimePrebuildDriver
 
 log = get_logger(__name__)
 
+VARIANTS_PER_GENERATOR = 5
+
 
 class RuntimePrebuilderCLI:
     """CLI class to encapsulate parser creation and execution.
@@ -122,16 +124,24 @@ class RuntimePrebuilderCLI:
             formatter_class=argparse.RawDescriptionHelpFormatter,
         )
 
-        parser.add_argument(
+        target_selection = parser.add_mutually_exclusive_group(required=True)
+        target_selection.add_argument(
             "target",
             nargs="*",
+            default=[],
             help=(
                 "The targets names (as in AbstractTarget.cli_name) to use for prebuilding,"
                 " amongst the available ones. See below for summarized families."
             ),
             type=str,
         )
-        parser.add_argument(
+        target_selection.add_argument(
+            "--all",
+            action="store_true",
+            help="Generate every concrete target and up to "
+            f"{VARIANTS_PER_GENERATOR} evenly spaced variants per generator.",
+        )
+        target_selection.add_argument(
             "--list-targets",
             action="store_true",
             help=(
@@ -235,11 +245,11 @@ class RuntimePrebuilderCLI:
         # Make caller-provided source roots (e.g. the bb-runtimes repo 'src'
         # dir) visible to the resolver so board files and datafiles templates
         # outside the installed package can be found.
-        if getattr(args, "source_search_path", None):
+        if args.source_search_path:
             get_resolver().add_search_paths(*args.source_search_path)
 
         # Optional listing mode
-        if getattr(args, "list_targets", False):
+        if args.list_targets:
             print(
                 list_targets_for_help(
                     self._targets, self._generators, summary_only=False
@@ -247,11 +257,19 @@ class RuntimePrebuilderCLI:
             )
             return []
 
-        # Require at least one target when not listing
-        if not getattr(args, "target", []):
-            raise SystemExit(
-                "No target specified. Provide at least one target or use --list-targets to see options."
-            )
+        names = list(args.target)
+        if args.all:
+            names = list(self._targets)
+            for generator in self._generators:
+                variants = list(generator.generate_variants())
+                if len(variants) > VARIANTS_PER_GENERATOR:
+                    variants = [
+                        variants[
+                            i * (len(variants) - 1) // (VARIANTS_PER_GENERATOR - 1)
+                        ]
+                        for i in range(VARIANTS_PER_GENERATOR)
+                    ]
+                names.extend(variants)
 
         # Convenience only: a caller with no GCC/GNAT checkout at hand can reach
         # the same files through --source-search-path.
@@ -260,7 +278,7 @@ class RuntimePrebuilderCLI:
 
         # Resolve targets: concrete first, then generator-backed
         targets: list[AbstractTarget] = []
-        for name in args.target:
+        for name in names:
             if name in self._targets:
                 targets.append(self._targets[name])
                 continue
