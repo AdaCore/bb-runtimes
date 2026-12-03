@@ -2,6 +2,7 @@
 # Copyright (C) 2025-2026, AdaCore
 #
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -68,6 +69,9 @@ class SourceFile:
 
     adacore_subdir: Path | None = None
     """Subdirectory hint for internal AdaCore source checkouts."""
+
+    allow_missing: Callable[[], bool] | None = None
+    """If lookup fails, omit the source only when this predicate returns true."""
 
     def __post_init__(self) -> None:
         """

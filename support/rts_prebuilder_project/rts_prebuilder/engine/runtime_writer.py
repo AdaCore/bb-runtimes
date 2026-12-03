@@ -96,7 +96,10 @@ class RuntimeWriter:
                 else:
                     file_pair = FilePair(source)
             except SourceResolutionError as error:
-                missing_sources.append(str(error))
+                if source.allow_missing is not None and source.allow_missing():
+                    log.debug("Omitting optional source %s", source.unresolved_src_path)
+                else:
+                    missing_sources.append(str(error))
                 continue
             log.debug("Inserting new filepair %s", file_pair)
             self._file_pairs.append(file_pair)
