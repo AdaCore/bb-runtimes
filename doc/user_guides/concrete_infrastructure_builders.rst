@@ -55,6 +55,7 @@ implements ``resolve()``, which dispatches through the steps and records each
 resolution, so a subclass's contract is:
 
 * pass a ``list[AbstractResolutionStep]`` to ``super().__init__(steps=...)``;
+* implement ``resolver_func(source: SourceFile)`` in each custom step;
 * override
   :meth:`~rts_prebuilder.abstract_infrastructure.SourcePathResolver.add_search_paths`
   to wire whichever of your steps consumes run-time search paths.

@@ -384,6 +384,8 @@ it passes to ``-T`` and any extra link switches. A loader is a whole value: two
 never merge, so their names must stay distinct across a runtime, and the end
 user picks exactly one per link with ``-XLOADER``.
 
+.. _source-path-resolution:
+
 ``SourcePathResolver`` — finding the sources on disk
 ----------------------------------------------------
 
@@ -402,9 +404,12 @@ found so the install can ship an auditable record (R2).
    A component that registers ``"arm/zynq/start-ram.S"`` finds it under
    ``src/arm/zynq/start-ram.S`` when ``src`` is a search root.
 
-   Sources that declare a relative directory require that directory under a
-   search root. Components retain these paths when different implementations
-   share a filename, so the resolver selects the intended source.
+   The ordinary search-path step uses each relative path as written. Include a
+   directory in the path when it identifies a particular implementation.
+
+   In internal AdaCore source checkouts, a source can live in a different
+   directory. Use ``adacore_subdir`` to specify its checkout subdirectory as
+   a ``Path``.
 
 From a target to installed runtimes
 ===================================

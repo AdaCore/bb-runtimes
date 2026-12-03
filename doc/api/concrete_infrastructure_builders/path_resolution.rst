@@ -20,10 +20,6 @@ SourcePathResolver
 DefaultSourcePathResolver
 =========================
 
-The default resolver looks for files in an ordered list of search paths. The
-caller, an end-user script or an infrastructure entry point, feeds those paths in
-at run time, reaching the resolver through the registered engine interface.
-
 .. autoclass:: rts_prebuilder.abstract_infrastructure.DefaultSourcePathResolver
    :members:
    :exclude-members: _*
@@ -35,8 +31,8 @@ at run time, reaching the resolver through the registered engine interface.
    from pathlib import Path
 
    engine_interface.path_resolver_instance.add_search_paths(
-       Path("/path/to/runtime-sources"),
        Path("/path/to/your-target-sources"),
+       Path("/path/to/preinstalled-runtime"),
    )
 
 Resolution steps
@@ -50,6 +46,16 @@ chain only when the default one does not fit.
    :exclude-members: _*
    :special-members: __init__
    :show-inheritance:
+
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.GnatDirManifestResolutionStep
+
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.GnatDirLibsResolutionStep
+
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.SearchPathsResolutionStep
+
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.GccDirResolutionStep
+
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.RuntimeInstallationResolutionStep
 
 .. autodata:: rts_prebuilder.abstract_infrastructure.OutcomeDescription
 

@@ -21,28 +21,25 @@ Prerequisites
   targets; ``rts_prebuilder`` ships none.
 * The directories where the sources live. A target names its sources by relative
   path, and you say where to look, with ``--source-search-path`` once per
-  directory.
+  directory. For a given relative path, the default resolver uses the first
+  matching directory. See :doc:`../api/concrete_infrastructure_builders/path_resolution`.
 
 .. admonition:: Specificity of ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
-   ``bb_runtimes_targets_gen`` is a concrete infrastructure package. Say you want
-   the runtimes for a ZynqMP board. Somebody has already written that target, so
-   there is nothing for you to add: the class declares the board's name, the
-   three profiles it offers, its loaders and its sources. How it does that is the
-   extender's business, not yours.
+   ``bb_runtimes_targets_gen`` supplies the Zynq-7000 target. This example uses
+   the Light profile and the preinstalled ``light-zynq7000`` runtime from an
+   ARM ELF toolchain.
 
-   The target names only the files this board adds, and they all sit in the
-   bb-runtimes ``src/`` directory. The rest of the runtime comes from the common
-   components. Supply the directories containing those sources::
+   .. code-block:: sh
 
-      python -m bb_runtimes_targets_gen.targets zynqmp \
-          --source-search-path src \
-          --source-search-path ../runtime-sources
+      python -m bb_runtimes_targets_gen.targets zynq7000 \
+          --profiles light \
+          --source-search-path "$PWD/src" \
+          --source-search-path ~/toolchains/arm-elf/arm-eabi/lib/gnat/light-zynq7000
 
-   Replace ``../runtime-sources`` with your source directory. Repeat
-   ``--source-search-path`` for additional directories. Each source's declared
-   relative path must exist under one of those directories.
+   Replace the toolchain path with the ``light-zynq7000`` directory in your ARM ELF
+   installation. Repeat ``--source-search-path`` for additional directories.
 
 What drives a run
 =================
