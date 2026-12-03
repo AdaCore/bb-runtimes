@@ -44,6 +44,10 @@ class ResolutionRecord:
     outcome: OutcomeDescription
 
 
+class SourceResolutionError(FileNotFoundError):
+    """The resolver could not find a declared source."""
+
+
 class SourcePathResolver(ABC):
     """Resolve source declarations and paths and record resolution metadata.
 
@@ -107,7 +111,10 @@ class SourcePathResolver(ABC):
         tried: list[tuple[str, OutcomeDescription]] = []
 
         if path.is_absolute():
-            # Input path is already resolved
+            if not path.exists():
+                raise SourceResolutionError(
+                    f"Absolute source path does not exist: {path}"
+                )
             resolved_path = path
             outcome_str = "Path was already absolute, no resolution needed"
 
@@ -130,7 +137,7 @@ class SourcePathResolver(ABC):
 
         if resolved_path is None:
             outcomes = "\n".join(f"  - {name}: {outcome}" for name, outcome in tried)
-            raise FileNotFoundError(
+            raise SourceResolutionError(
                 f"No resolver step could resolve path: {path}\n"
                 f"Resolution steps tried (in order):\n{outcomes}"
             )

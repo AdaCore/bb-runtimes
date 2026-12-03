@@ -5,7 +5,11 @@
 import shutil
 from pathlib import Path
 
-from rts_prebuilder.abstract_infrastructure import SourceFile, TemplateFile
+from rts_prebuilder.abstract_infrastructure import (
+    SourceFile,
+    SourceResolutionError,
+    TemplateFile,
+)
 from rts_prebuilder.end_user_data.logger import get_logger
 
 from .file_pair import FilePair, TemplateFilePair
@@ -43,17 +47,6 @@ class RuntimeWriter:
 
         log.debug("Prepared runtime '%s', ready for install", self.name)
 
-    def _append_source_files(self, *sources: SourceFile) -> None:
-        """Resolve the declared files and templates for installation."""
-        for source in sources:
-            file_pair: FilePair
-            if isinstance(source, TemplateFile):
-                file_pair = TemplateFilePair(source, self._spec.template_config)
-            else:
-                file_pair = FilePair(source)
-            log.debug("Inserting new filepair %s", file_pair)
-            self._file_pairs.append(file_pair)
-
     def _fill_source_files(self) -> None:
         """
         Gather the system.ads and the spec's resolved sources for installation.
@@ -61,7 +54,7 @@ class RuntimeWriter:
         already flattened. They are split per lib, with one extra bucket for
         the sources outside any lib.
         """
-        self._append_source_files(self._spec.system_ads_source_file)
+        sources = [self._spec.system_ads_source_file]
 
         for lib in self._spec.libs_tuple:
             source_files_to_add: list[SourceFile] = [
@@ -80,7 +73,7 @@ class RuntimeWriter:
                 lib,
             )
 
-            self._append_source_files(*source_files_to_add)
+            sources.extend(source_files_to_add)
 
         # Sources that are not in any specific lib (gnat or gnarl)
         no_lib_sources = [
@@ -92,7 +85,28 @@ class RuntimeWriter:
             "- Adding %d source files with no specific lib",
             len(no_lib_sources),
         )
-        self._append_source_files(*no_lib_sources)
+        sources.extend(no_lib_sources)
+
+        missing_sources: list[str] = []
+        for source in sources:
+            file_pair: FilePair
+            try:
+                if isinstance(source, TemplateFile):
+                    file_pair = TemplateFilePair(source, self._spec.template_config)
+                else:
+                    file_pair = FilePair(source)
+            except SourceResolutionError as error:
+                missing_sources.append(str(error))
+                continue
+            log.debug("Inserting new filepair %s", file_pair)
+            self._file_pairs.append(file_pair)
+
+        if missing_sources:
+            details = "\n\n".join(missing_sources)
+            raise SourceResolutionError(
+                f"Could not resolve {len(missing_sources)} sources for runtime "
+                f"{self.name}.\n\n{details}"
+            )
 
     def _extract_programming_languages(self) -> None:
         """Extract the programming languages used by each lib's source files."""
