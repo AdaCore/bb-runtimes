@@ -47,15 +47,15 @@ chain only when the default one does not fit.
    :special-members: __init__
    :show-inheritance:
 
-.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.GnatDirManifestResolutionStep
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolvers.adacore_internal.GnatDirManifestResolutionStep
 
-.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.GnatDirLibsResolutionStep
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolvers.adacore_internal.GnatDirLibsResolutionStep
 
-.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.SearchPathsResolutionStep
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolvers.SearchPathsResolutionStep
 
-.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.GccDirResolutionStep
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolvers.adacore_internal.GccDirResolutionStep
 
-.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolver_steps.RuntimeInstallationResolutionStep
+.. autoclass:: rts_prebuilder.abstract_infrastructure.common.resolvers.RuntimeInstallationResolutionStep
 
 .. autodata:: rts_prebuilder.abstract_infrastructure.OutcomeDescription
 

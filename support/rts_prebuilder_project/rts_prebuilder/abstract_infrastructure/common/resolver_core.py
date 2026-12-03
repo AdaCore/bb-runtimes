@@ -12,7 +12,7 @@ from rts_prebuilder.base_types import UnresolvedPath
 from rts_prebuilder.end_user_data.logger import get_logger
 from rts_prebuilder.end_user_data.metadata import get_metadata_dir
 
-from .resolver_steps import AbstractResolutionStep, OutcomeDescription
+from .resolvers import AbstractResolutionStep, OutcomeDescription
 from .source_file import SourceFile
 
 log = get_logger(__name__)
