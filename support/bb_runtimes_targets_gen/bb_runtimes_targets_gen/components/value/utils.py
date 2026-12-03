@@ -4,6 +4,7 @@
 
 """Shared 'Value support utilities."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -17,6 +18,7 @@ class ValueUtils(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "libgnat/s-valuti.ads",
-            "libgnat/s-valuti.adb",
+            "s-valuti.ads",
+            "s-valuti.adb",
+            adacore_subdir=Path("libgnat"),
         )

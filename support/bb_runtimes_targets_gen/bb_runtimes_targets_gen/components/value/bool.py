@@ -4,6 +4,7 @@
 
 """'Value support for Boolean."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -17,6 +18,7 @@ class ValueBoolean(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "libgnat/s-valboo.ads",
-            "libgnat/s-valboo.adb",
+            "s-valboo.ads",
+            "s-valboo.adb",
+            adacore_subdir=Path("libgnat"),
         )

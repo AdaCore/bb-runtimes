@@ -4,6 +4,7 @@
 
 """Linux GNARL component."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -21,19 +22,29 @@ class GnarlLinux(SourcesAndFlagsComponent):
             raise IncompatibleComponent()
 
         self.add_gnarl_sources(
-            "libgnarl/a-reatim.ads",
-            "libgnarl/a-reatim.adb",
-            "hie/s-multip__raven-default.ads",
-            "libgnarl/s-taspri__posix.ads",
-            "hie/s-osinte__linux-light-tasking.ads",
-            "hie/s-osinte__linux-light-tasking.adb",
-            "hie/s-taprop__raven-cert.ads",
-            "hie/s-taprop__linux-light-tasking.adb",
-            "hie/s-tpopsp__posix-raven-cert.adb",
-            "hie/s-musplo.adb",
-            "libgnarl/s-tpobmu.adb",
-            "libgnarl/s-linux.ads",
-            "libgnat/s-c_time.ads",
-            "libgnat/s-c_time.adb",
-            "libgnat/s-oslock__posix.ads",
+            "a-reatim.ads",
+            "a-reatim.adb",
+            adacore_subdir=Path("libgnarl"),
+        )
+        self.add_gnarl_source("s-multip__raven-default.ads", adacore_subdir=Path("hie"))
+        self.add_gnarl_source("s-taspri__posix.ads", adacore_subdir=Path("libgnarl"))
+        self.add_gnarl_sources(
+            "s-osinte__linux-light-tasking.ads",
+            "s-osinte__linux-light-tasking.adb",
+            "s-taprop__raven-cert.ads",
+            "s-taprop__linux-light-tasking.adb",
+            "s-tpopsp__posix-raven-cert.adb",
+            "s-musplo.adb",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnarl_sources(
+            "s-tpobmu.adb",
+            "s-linux.ads",
+            adacore_subdir=Path("libgnarl"),
+        )
+        self.add_gnarl_sources(
+            "s-c_time.ads",
+            "s-c_time.adb",
+            "s-oslock__posix.ads",
+            adacore_subdir=Path("libgnat"),
         )

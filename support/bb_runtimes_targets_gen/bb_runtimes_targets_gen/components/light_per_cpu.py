@@ -4,6 +4,7 @@
 
 """Per-CPU light profile components."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -19,12 +20,10 @@ class LightArm(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "qnx":
-                self.add_gnat_sources(
-                    "hie/s-traceb__dummy.adb",
-                )
+                self.add_gnat_source("s-traceb__dummy.adb", adacore_subdir=Path("hie"))
             case "vx7r2cert":
-                self.add_gnat_sources(
-                    "hie/s-tracon__zfp-arm.adb",
+                self.add_gnat_source(
+                    "s-tracon__zfp-arm.adb", adacore_subdir=Path("hie")
                 )
 
 
@@ -35,19 +34,21 @@ class LightAarch64(SourcesAndFlagsComponent):
         match platform:
             case "lynx":
                 self.add_gnat_sources(
-                    "hie/s-traceb__zfp.adb",
-                    "hie/s-tracon__zfp.ads",
-                    "hie/s-tracon__zfp-aarch64.adb",
+                    "s-traceb__zfp.adb",
+                    "s-tracon__zfp.ads",
+                    "s-tracon__zfp-aarch64.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "qnx":
                 self.add_gnat_sources(
-                    "hie/s-traceb__zfp.adb",
-                    "hie/s-tracon__zfp.ads",
-                    "hie/s-tracon__zfp-aarch64.adb",
+                    "s-traceb__zfp.adb",
+                    "s-tracon__zfp.ads",
+                    "s-tracon__zfp-aarch64.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "vx7r2cert":
-                self.add_gnat_sources(
-                    "hie/s-tracon__zfp-aarch64.adb",
+                self.add_gnat_source(
+                    "s-tracon__zfp-aarch64.adb", adacore_subdir=Path("hie")
                 )
 
 
@@ -57,8 +58,8 @@ class LightPpc(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "vx7r2cert":
-                self.add_gnat_sources(
-                    "hie/s-tracon__zfp-ppc.adb",
+                self.add_gnat_source(
+                    "s-tracon__zfp-ppc.adb", adacore_subdir=Path("hie")
                 )
 
 
@@ -68,8 +69,8 @@ class LightPpc64(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "vx7r2cert":
-                self.add_gnat_sources(
-                    "hie/s-tracon__zfp-ppc64.adb",
+                self.add_gnat_source(
+                    "s-tracon__zfp-ppc64.adb", adacore_subdir=Path("hie")
                 )
 
 
@@ -79,8 +80,8 @@ class LightX86(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "vx7r2cert":
-                self.add_gnat_sources(
-                    "hie/s-tracon__zfp-x86.adb",
+                self.add_gnat_source(
+                    "s-tracon__zfp-x86.adb", adacore_subdir=Path("hie")
                 )
 
 
@@ -90,6 +91,6 @@ class LightX8664(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "vx7r2cert":
-                self.add_gnat_sources(
-                    "hie/s-tracon__zfp-x86_64.adb",
+                self.add_gnat_source(
+                    "s-tracon__zfp-x86_64.adb", adacore_subdir=Path("hie")
                 )

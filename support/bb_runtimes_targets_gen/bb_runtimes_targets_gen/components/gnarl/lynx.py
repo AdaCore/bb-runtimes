@@ -4,6 +4,7 @@
 
 """LynxOS GNARL component."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -21,16 +22,23 @@ class GnarlLynx(SourcesAndFlagsComponent):
             raise IncompatibleComponent()
 
         self.add_gnarl_sources(
-            "libgnarl/a-reatim.ads",
-            "libgnarl/a-reatim.adb",
-            "hie/s-multip__raven-default.ads",
-            "hie/s-osinte__lynxos178-light-tasking.ads",
-            "hie/s-osinte__lynxos178-light-tasking.adb",
-            "hie/s-taprop__raven-cert.ads",
-            "hie/s-tpopsp__posix-raven-cert.adb",
-            "hie/s-taprop__lynxos178-light-tasking.adb",
-            "hie/s-oslock__lynxos178-light-tasking.ads",
-            "hie/s-musplo.adb",
-            "libgnarl/s-tpobmu.adb",
-            "libgnarl/s-taspri__lynxos.ads",
+            "a-reatim.ads",
+            "a-reatim.adb",
+            adacore_subdir=Path("libgnarl"),
+        )
+        self.add_gnarl_sources(
+            "s-multip__raven-default.ads",
+            "s-osinte__lynxos178-light-tasking.ads",
+            "s-osinte__lynxos178-light-tasking.adb",
+            "s-taprop__raven-cert.ads",
+            "s-tpopsp__posix-raven-cert.adb",
+            "s-taprop__lynxos178-light-tasking.adb",
+            "s-oslock__lynxos178-light-tasking.ads",
+            "s-musplo.adb",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnarl_sources(
+            "s-tpobmu.adb",
+            "s-taspri__lynxos.ads",
+            adacore_subdir=Path("libgnarl"),
         )

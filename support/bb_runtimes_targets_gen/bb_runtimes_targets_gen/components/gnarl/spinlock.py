@@ -4,6 +4,7 @@
 
 """Spinlock implementation GNARL components."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -19,9 +20,7 @@ class GnarlSpinlockGcc(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnarl_sources(
-                    "hie/s-musplo.adb",
-                )
+                self.add_gnarl_source("s-musplo.adb", adacore_subdir=Path("hie"))
 
 
 class GnarlSpinlockLeon(SourcesAndFlagsComponent):
@@ -30,6 +29,4 @@ class GnarlSpinlockLeon(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnarl_sources(
-                    "hie/s-musplo__leon.adb",
-                )
+                self.add_gnarl_source("s-musplo__leon.adb", adacore_subdir=Path("hie"))

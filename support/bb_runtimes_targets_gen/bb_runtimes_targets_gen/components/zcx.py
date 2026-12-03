@@ -4,6 +4,7 @@
 
 """Zero-cost exception propagation support, per unwinder flavor."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -17,18 +18,20 @@ class FullZcxArm(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "libgnat/s-excmac__arm.adb",
-            "libgnat/s-excmac__arm.ads",
-            "hie/s-traceb__armeabi.adb",
+            "s-excmac__arm.adb",
+            "s-excmac__arm.ads",
+            adacore_subdir=Path("libgnat"),
         )
+        self.add_gnat_source("s-traceb__armeabi.adb", adacore_subdir=Path("hie"))
 
 
 class FullZcxDw2(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnat_sources(
-            "libgnat/s-excmac__gcc.ads",
-            "libgnat/s-excmac__gcc.adb",
+            "s-excmac__gcc.ads",
+            "s-excmac__gcc.adb",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -41,54 +44,40 @@ class FullZcxDw2Gcc(SourcesAndFlagsComponent):
         )
         match platform:
             case "bb":
-                self.add_gnat_sources(
-                    "hie/unwind-dw2-fde-bb.c",
-                )
+                self.add_gnat_source("unwind-dw2-fde-bb.c", adacore_subdir=Path("hie"))
 
 
 class FullZcxAarch64(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-traceb__dwarf.adb",
-        )
+        self.add_gnat_source("s-traceb__dwarf.adb", adacore_subdir=Path("hie"))
 
 
 class FullZcxPpc(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-traceb__ppc.adb",
-        )
+        self.add_gnat_source("s-traceb__ppc.adb", adacore_subdir=Path("hie"))
 
 
 class FullZcxRiscv(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-traceb__dwarf.adb",
-        )
+        self.add_gnat_source("s-traceb__dwarf.adb", adacore_subdir=Path("hie"))
 
 
 class FullZcxLeon(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-traceb__sparc.adb",
-        )
+        self.add_gnat_source("s-traceb__sparc.adb", adacore_subdir=Path("hie"))
 
 
 class FullZcxX86(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-traceb__vx653-sim.adb",
-        )
+        self.add_gnat_source("s-traceb__vx653-sim.adb", adacore_subdir=Path("hie"))
 
 
 class FullZcxX8664(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-traceb__dwarf.adb",
-        )
+        self.add_gnat_source("s-traceb__dwarf.adb", adacore_subdir=Path("hie"))

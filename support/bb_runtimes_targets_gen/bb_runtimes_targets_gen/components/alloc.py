@@ -4,6 +4,7 @@
 
 """Memory allocator variants."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -16,54 +17,40 @@ from rts_prebuilder.abstract_infrastructure import (
 class AllocC(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-memory__libc.adb",
-        )
+        self.add_gnat_source("s-memory__libc.adb", adacore_subdir=Path("hie"))
 
 
 class AllocNoTasking(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-memory__zfp.adb",
-        )
+        self.add_gnat_source("s-memory__zfp.adb", adacore_subdir=Path("hie"))
 
 
 class AllocNoTaskingCheri(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-memory__zfp_cheri.adb",
-        )
+        self.add_gnat_source("s-memory__zfp_cheri.adb", adacore_subdir=Path("hie"))
 
 
 class AllocNoCas(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-memory__zfp.adb",
-        )
+        self.add_gnat_source("s-memory__zfp.adb", adacore_subdir=Path("hie"))
 
 
 class AllocTasking(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-memory__raven.adb",
-        )
+        self.add_gnat_source("s-memory__raven.adb", adacore_subdir=Path("hie"))
 
 
 class AllocTaskingCheri(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-memory__raven_cheri.adb",
-        )
+        self.add_gnat_source("s-memory__raven_cheri.adb", adacore_subdir=Path("hie"))
 
 
 class AllocTaskingNoc(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "hie/s-memory__raven_noc.adb",
-        )
+        self.add_gnat_source("s-memory__raven_noc.adb", adacore_subdir=Path("hie"))

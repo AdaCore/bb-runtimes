@@ -4,6 +4,7 @@
 
 """PikeOS GNARL component."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -26,40 +27,44 @@ class GnarlPikeos(SourcesAndFlagsComponent):
         if target.platform != "pikeos":
             raise IncompatibleComponent()
 
+        self.add_gnarl_source("s-inttyp.ads", adacore_subdir=Path("hie"))
+        self.add_gnarl_source("a-interr.ads", adacore_subdir=Path("libgnarl"))
         self.add_gnarl_sources(
-            "hie/s-inttyp.ads",
-            "libgnarl/a-interr.ads",
-            "hie/a-interr__raven.adb",
-            "hie/a-reatim.ads",
-            "hie/a-reatim.adb",
-            "hie/a-textio__pikeos.adb",
-            "hie/s-interr__raven.ads",
-            "hie/s-multip__raven-default.ads",
-            "hie/s-musplo.adb",
-            "hie/s-taprop.ads",
-            "hie/s-taprop__pikeos.adb",
-            "hie/s-taspri__pikeos.ads",
-            "libgnarl/s-tpobmu.adb",
+            "a-interr__raven.adb",
+            "a-reatim.ads",
+            "a-reatim.adb",
+            "a-textio__pikeos.adb",
+            "s-interr__raven.ads",
+            "s-multip__raven-default.ads",
+            "s-musplo.adb",
+            "s-taprop.ads",
+            "s-taprop__pikeos.adb",
+            "s-taspri__pikeos.ads",
+            adacore_subdir=Path("hie"),
         )
+        self.add_gnarl_source("s-tpobmu.adb", adacore_subdir=Path("libgnarl"))
 
         match target.platform_variant:
             case "pikeos3":
                 self.add_gnarl_sources(
-                    "hie/s-interr__pikeos3.adb",
-                    "hie/s-osinte__pikeos3.ads",
-                    "hie/s-osinte__pikeos3.adb",
+                    "s-interr__pikeos3.adb",
+                    "s-osinte__pikeos3.ads",
+                    "s-osinte__pikeos3.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "pikeos4":
                 self.add_gnarl_sources(
-                    "hie/s-interr__pikeos4.adb",
-                    "hie/s-osinte__pikeos4.ads",
-                    "hie/s-osinte__pikeos4.adb",
+                    "s-interr__pikeos4.adb",
+                    "s-osinte__pikeos4.ads",
+                    "s-osinte__pikeos4.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "pikeos4.2" | "pikeos5":
                 self.add_gnarl_sources(
-                    "hie/s-interr__pikeos4.adb",
-                    "hie/s-osinte__pikeos4.ads",
-                    "hie/s-osinte__p4ext.adb",
+                    "s-interr__pikeos4.adb",
+                    "s-osinte__pikeos4.ads",
+                    "s-osinte__p4ext.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case _:
                 raise ValueError(f"Unknown PikeOS version: {target.platform_variant}")

@@ -4,6 +4,7 @@
 
 """GNARL tasking-profile layers (sfp vs full)."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -17,22 +18,29 @@ class GnarlSfp(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnarl_sources(
-            "hie/s-reldel.ads",
-            "hie/s-reldel.adb",
-            "hie/s-taskin__light-tasking.ads",
-            "hie/s-tasque.ads",
-            "hie/s-tasque.adb",
-            "hie/s-tpoben__bb.ads",
-            "hie/s-tpoben__bb.adb",
-            "hie/s-tposen__raven.ads",
-            "hie/s-tposen__raven.adb",
-            "hie/s-tpobop__light-tasking.ads",
-            "hie/s-tpobop__light-tasking.adb",
-            "libgnarl/a-synbar.adb",
-            "libgnarl/a-synbar.ads",
-            "libgnat/s-restri.ads",
-            "libgnat/s-restri.adb",
-            "libgnat/s-rident.ads",
+            "s-reldel.ads",
+            "s-reldel.adb",
+            "s-taskin__light-tasking.ads",
+            "s-tasque.ads",
+            "s-tasque.adb",
+            "s-tpoben__bb.ads",
+            "s-tpoben__bb.adb",
+            "s-tposen__raven.ads",
+            "s-tposen__raven.adb",
+            "s-tpobop__light-tasking.ads",
+            "s-tpobop__light-tasking.adb",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnarl_sources(
+            "a-synbar.adb",
+            "a-synbar.ads",
+            adacore_subdir=Path("libgnarl"),
+        )
+        self.add_gnarl_sources(
+            "s-restri.ads",
+            "s-restri.adb",
+            "s-rident.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -41,17 +49,22 @@ class GnarlFull(SourcesAndFlagsComponent):
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         platform = target.platform
         self.add_gnarl_sources(
-            "hie/s-taskin__full.ads",
-            "hie/s-tposen__xi-full.adb",
-            "hie/s-tposen__xi-full.ads",
-            "libgnarl/s-putaim.adb",
-            "libgnarl/s-putaim.ads",
+            "s-taskin__full.ads",
+            "s-tposen__xi-full.adb",
+            "s-tposen__xi-full.ads",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnarl_sources(
+            "s-putaim.adb",
+            "s-putaim.ads",
+            adacore_subdir=Path("libgnarl"),
         )
         match platform:
             case "bb":
                 self.add_gnarl_sources(
-                    "hie/s-btstch.ads",
-                    "hie/s-btstch.adb",
+                    "s-btstch.ads",
+                    "s-btstch.adb",
+                    adacore_subdir=Path("hie"),
                 )
 
 
@@ -59,19 +72,26 @@ class GnarlFullExtended(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         self.add_gnarl_sources(
-            "hie/s-reldel.ads",
-            "hie/s-reldel.adb",
-            "libgnarl/a-synbar.adb",
-            "libgnarl/a-synbar.ads",
-            "libgnarl/g-boubuf.adb",
-            "libgnarl/g-boubuf.ads",
-            "libgnarl/g-boumai.ads",
-            "libgnarl/g-semaph.adb",
-            "libgnarl/g-semaph.ads",
-            "hie/s-tasque.ads",
-            "hie/s-tasque.adb",
-            "hie/s-tpoben__bb.ads",
-            "hie/s-tpoben__bb.adb",
-            "hie/s-tpobop__bb.ads",
-            "hie/s-tpobop__bb.adb",
+            "s-reldel.ads",
+            "s-reldel.adb",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnarl_sources(
+            "a-synbar.adb",
+            "a-synbar.ads",
+            "g-boubuf.adb",
+            "g-boubuf.ads",
+            "g-boumai.ads",
+            "g-semaph.adb",
+            "g-semaph.ads",
+            adacore_subdir=Path("libgnarl"),
+        )
+        self.add_gnarl_sources(
+            "s-tasque.ads",
+            "s-tasque.adb",
+            "s-tpoben__bb.ads",
+            "s-tpoben__bb.adb",
+            "s-tpobop__bb.ads",
+            "s-tpobop__bb.adb",
+            adacore_subdir=Path("hie"),
         )

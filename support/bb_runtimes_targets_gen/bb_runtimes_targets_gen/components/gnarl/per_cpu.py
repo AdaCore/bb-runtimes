@@ -4,6 +4,7 @@
 
 """Per-CPU GNARL components."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -19,17 +20,20 @@ class GnarlAarch64(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "linux":
+                self.add_gnarl_source(
+                    "s-oscons__linux-aarch64.ads", adacore_subdir=Path("hie")
+                )
                 self.add_gnarl_sources(
-                    "hie/s-oscons__linux-aarch64.ads",
-                    "libgnat/s-parame__aarch64-linux.adb",
+                    "s-parame__aarch64-linux.adb",
+                    adacore_subdir=Path("libgnat"),
                 )
             case "qnx":
-                self.add_gnarl_sources(
-                    "hie/s-oscons__qnx-aarch64.ads",
+                self.add_gnarl_source(
+                    "s-oscons__qnx-aarch64.ads", adacore_subdir=Path("hie")
                 )
             case "vx7r2cert":
-                self.add_gnarl_sources(
-                    "libgnarl/s-vxwork__aarch64.ads",
+                self.add_gnarl_source(
+                    "s-vxwork__aarch64.ads", adacore_subdir=Path("libgnarl")
                 )
 
 
@@ -39,8 +43,8 @@ class GnarlArm(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "vx7r2cert":
-                self.add_gnarl_sources(
-                    "libgnarl/s-vxwork__arm.ads",
+                self.add_gnarl_source(
+                    "s-vxwork__arm.ads", adacore_subdir=Path("libgnarl")
                 )
 
 
@@ -50,8 +54,8 @@ class GnarlPpc(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "vx7r2cert":
-                self.add_gnarl_sources(
-                    "libgnarl/s-vxwork__ppc.ads",
+                self.add_gnarl_source(
+                    "s-vxwork__ppc.ads", adacore_subdir=Path("libgnarl")
                 )
 
 
@@ -61,13 +65,13 @@ class GnarlX86(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "linux":
-                self.add_gnarl_sources(
-                    "hie/s-oscons__linux-x86.ads",
-                    "libgnat/s-parame.adb",
+                self.add_gnarl_source(
+                    "s-oscons__linux-x86.ads", adacore_subdir=Path("hie")
                 )
+                self.add_gnarl_source("s-parame.adb", adacore_subdir=Path("libgnat"))
             case "vx7r2cert":
-                self.add_gnarl_sources(
-                    "libgnarl/s-vxwork__x86.ads",
+                self.add_gnarl_source(
+                    "s-vxwork__x86.ads", adacore_subdir=Path("libgnarl")
                 )
 
 
@@ -77,11 +81,11 @@ class GnarlX8664(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "linux":
-                self.add_gnarl_sources(
-                    "hie/s-oscons__linux-x86_64.ads",
-                    "libgnat/s-parame.adb",
+                self.add_gnarl_source(
+                    "s-oscons__linux-x86_64.ads", adacore_subdir=Path("hie")
                 )
+                self.add_gnarl_source("s-parame.adb", adacore_subdir=Path("libgnat"))
             case "vx7r2cert":
-                self.add_gnarl_sources(
-                    "libgnarl/s-vxwork__x86.ads",
+                self.add_gnarl_source(
+                    "s-vxwork__x86.ads", adacore_subdir=Path("libgnarl")
                 )

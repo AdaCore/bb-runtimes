@@ -4,6 +4,7 @@
 
 """VxWorks 7 cert GNARL component."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -23,17 +24,23 @@ class GnarlVx7r2Cert(SourcesAndFlagsComponent):
             raise IncompatibleComponent()
 
         self.add_gnarl_sources(
-            "libgnarl/a-reatim.ads",
-            "libgnarl/a-reatim.adb",
-            "hie/s-taprop__raven-cert.ads",
-            "hie/s-taprop__vxworks7cert.adb",
-            "hie/s-tpopsp__vxworks7-cert-tls.adb",
-            "hie/s-taspri__raven-vxworks.ads",
-            "hie/s-multip__raven-default.ads",
-            "hie/s-musplo.adb",
-            "hie/s-osinte__vxworks-light-tasking.ads",
-            "hie/s-osinte__vxworks-light-tasking.adb",
-            "libgnarl/s-tpobmu.adb",
+            "a-reatim.ads",
+            "a-reatim.adb",
+            adacore_subdir=Path("libgnarl"),
+        )
+        self.add_gnarl_sources(
+            "s-taprop__raven-cert.ads",
+            "s-taprop__vxworks7cert.adb",
+            "s-tpopsp__vxworks7-cert-tls.adb",
+            "s-taspri__raven-vxworks.ads",
+            "s-multip__raven-default.ads",
+            "s-musplo.adb",
+            "s-osinte__vxworks-light-tasking.ads",
+            "s-osinte__vxworks-light-tasking.adb",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnarl_source("s-tpobmu.adb", adacore_subdir=Path("libgnarl"))
+        self.add_gnarl_sources(
             "clexco.c",
             "initflt.c",
             "sysdep-raven-cert-vxworks.c",
@@ -42,15 +49,17 @@ class GnarlVx7r2Cert(SourcesAndFlagsComponent):
         match target.platform_variant:
             case "rtp":
                 self.add_gnarl_sources(
-                    "hie/s-vxwext__light-tasking-rtp.ads",
-                    "hie/s-vxwext__light-tasking-rtp.adb",
+                    "s-vxwext__light-tasking-rtp.ads",
+                    "s-vxwext__light-tasking-rtp.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "kernel":
                 self.add_gnarl_sources(
-                    "hie/s-vxwext__light-tasking.ads",
-                    "hie/s-vxwext__light-tasking.adb",
-                    "ivec.c",
+                    "s-vxwext__light-tasking.ads",
+                    "s-vxwext__light-tasking.adb",
+                    adacore_subdir=Path("hie"),
                 )
+                self.add_gnarl_source("ivec.c")
             case _:
                 raise ValueError(
                     f"Unknown vx7r2cert variant: {target.platform_variant}"
