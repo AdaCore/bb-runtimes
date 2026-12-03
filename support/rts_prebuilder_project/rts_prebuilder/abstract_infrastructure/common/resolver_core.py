@@ -13,7 +13,7 @@ from rts_prebuilder.end_user_data.logger import get_logger
 from rts_prebuilder.end_user_data.metadata import get_metadata_dir
 
 from .resolvers import AbstractResolutionStep, OutcomeDescription
-from .source_file import SourceFile
+from .source_file import TEMPLATE_EXT, SourceFile, TemplateFile
 
 log = get_logger(__name__)
 
@@ -101,7 +101,12 @@ class SourcePathResolver(ABC):
             source = unresolved_src_path
         else:
             # A path-only lookup has no install destination.
-            source = SourceFile(unresolved_src_path, dest_path=Path())
+            source_type = (
+                TemplateFile
+                if unresolved_src_path.suffix == TEMPLATE_EXT
+                else SourceFile
+            )
+            source = source_type(unresolved_src_path, dest_path=Path())
         path = source.unresolved_src_path
 
         resolved_path: Path | None = None

@@ -13,6 +13,8 @@ from rts_prebuilder.abstract_infrastructure import (
     SourcesAndFlagsComponent,
 )
 
+from .source_policy import allow_missing_without_gnat_checkout
+
 
 class Common(SourcesAndFlagsComponent):
     @override
@@ -76,8 +78,6 @@ class Common(SourcesAndFlagsComponent):
             "s-caun32.adb",
             "s-caun64.ads",
             "s-caun64.adb",
-            "s-elaall.ads",
-            "s-elaall.adb",
             "s-geveop.ads",
             "s-geveop.adb",
             "s-imagei.ads",
@@ -112,6 +112,17 @@ class Common(SourcesAndFlagsComponent):
             "unchconv.ads",
             "unchdeal.ads",
             adacore_subdir=Path("libgnat"),
+        )
+        # GNAT requires this unit for No_Standard_Allocators_After_Elaboration.
+        # Installed bareboard profiles can omit it if they do not use that restriction.
+        allow_missing = (
+            allow_missing_without_gnat_checkout if platform == "bb" else None
+        )
+        self.add_gnat_sources(
+            "s-elaall.ads",
+            "s-elaall.adb",
+            adacore_subdir=Path("libgnat"),
+            allow_missing=allow_missing,
         )
         match platform:
             case "bb":

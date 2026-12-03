@@ -14,6 +14,8 @@ from rts_prebuilder.abstract_infrastructure import (
     SourcesAndFlagsComponent,
 )
 
+from ..source_policy import allow_missing_without_gnat_checkout
+
 
 class GnarlBareboard(SourcesAndFlagsComponent):
     @override
@@ -21,7 +23,13 @@ class GnarlBareboard(SourcesAndFlagsComponent):
         if target.platform != "bb":
             raise IncompatibleComponent()
 
-        self.add_gnarl_source("s-inttyp.ads", adacore_subdir=Path("hie"))
+        # GNAT versions that define Ada_Interrupt_ID in System.Interrupts
+        # can supply tasking runtimes without System.Interrupt_Types.
+        self.add_gnarl_source(
+            "s-inttyp.ads",
+            adacore_subdir=Path("hie"),
+            allow_missing=allow_missing_without_gnat_checkout,
+        )
         self.add_gnarl_source("a-interr.ads", adacore_subdir=Path("libgnarl"))
         self.add_gnarl_sources(
             "a-interr__raven.adb",

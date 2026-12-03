@@ -9,7 +9,7 @@ from typing import override
 
 from rts_prebuilder.end_user_data.logger import get_logger
 
-from ..source_file import SourceFile, dest_name
+from ..source_file import SourceFile, TemplateFile, dest_name
 
 log = get_logger(__name__)
 
@@ -115,7 +115,10 @@ class RuntimeInstallationResolutionStep(AbstractResolutionStep):
             return None, "Not a relative source filename"
 
         filename = unresolved_src_path.name
-        if source.is_template() or unresolved_src_path.suffix in (".ads", ".adb"):
+        if isinstance(source, TemplateFile) or unresolved_src_path.suffix in (
+            ".ads",
+            ".adb",
+        ):
             filename = dest_name(unresolved_src_path).name
 
         pattern = escape(filename)
