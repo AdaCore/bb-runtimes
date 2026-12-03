@@ -17,8 +17,6 @@ from rts_prebuilder.end_user_data.compiler_selector import (
     set_compiler,
 )
 from rts_prebuilder.end_user_data.gnat_gcc_dir_selector import (
-    DEFAULT_GCC_DIR,
-    DEFAULT_GNAT_DIR,
     set_gccdir,
     set_gnatdir,
 )
@@ -159,16 +157,12 @@ class RuntimePrebuilderCLI:
         parser.add_argument(
             "--gcc-dir",
             type=Path,
-            help="Optional shortcut for --source-search-path: GCC sources directory"
-            " (must exist on disk when given), tried after the search paths."
-            f" Defaults to {DEFAULT_GCC_DIR} when that directory exists.",
+            help="AdaCore internal use only. Path to a GCC source checkout.",
         )
         parser.add_argument(
             "--gnat-dir",
             type=Path,
-            help="Optional shortcut for --source-search-path: GNAT sources directory"
-            " (must exist on disk when given), tried before the search paths."
-            f" Defaults to {DEFAULT_GNAT_DIR} when that directory exists.",
+            help="AdaCore internal use only. Path to a GNAT source checkout.",
         )
 
         parser.add_argument(
@@ -220,7 +214,11 @@ class RuntimePrebuilderCLI:
             action="append",
             default=[],
             type=Path,
-            help="Extra directory to search for source files (repeatable). ",
+            help=(
+                "Extra source directory or compatible GNAT runtime root "
+                "(repeatable). The default resolver searches runtime roots "
+                "with an ada_source_path file recursively for fallback lookup."
+            ),
         )
 
         return parser
@@ -247,7 +245,6 @@ class RuntimePrebuilderCLI:
         # outside the installed package can be found.
         if args.source_search_path:
             get_resolver().add_search_paths(*args.source_search_path)
-
         # Optional listing mode
         if args.list_targets:
             print(

@@ -68,7 +68,7 @@ class FilePair:
         self._dest_path = dest_subdir / source_file.dest_path
 
         resolver = get_resolver()
-        self._resolved_src_path = resolver.resolve(source_file.unresolved_src_path)
+        self._resolved_src_path = resolver.resolve(source_file)
 
     @override
     def __str__(self) -> str:

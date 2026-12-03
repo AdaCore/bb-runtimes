@@ -66,6 +66,9 @@ class SourceFile:
     only the extension is kept.
     """
 
+    adacore_subdir: Path | None = None
+    """Subdirectory hint for internal AdaCore source checkouts."""
+
     def __post_init__(self) -> None:
         """
         Post-initialization to compute the destination basename.

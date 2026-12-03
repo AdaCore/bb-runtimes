@@ -3,13 +3,17 @@
 #
 
 from abc import ABC, abstractmethod
+from glob import escape
 from pathlib import Path
-from typing import Tuple, override
+from typing import override
 
-from rts_prebuilder.base_types import UnresolvedPath
 from rts_prebuilder.end_user_data.gnat_gcc_dir_selector import get_gccdir, get_gnatdir
+from rts_prebuilder.end_user_data.logger import get_logger
 
 from .helpers.read_manifest import read_manifest
+from .source_file import SourceFile, dest_name
+
+log = get_logger(__name__)
 
 type OutcomeDescription = str
 """
@@ -18,39 +22,25 @@ String describing the resolution method used.
 
 
 class AbstractResolutionStep(ABC):
-    """
-    Blueprint for a resolution step.
-
-    NOTE: All resolution step subclasses MUST NOT take any arguments in their __init__ method.
-    Because the resolution should use global state (e.g., gnatdir/gccdir from end_user_data...)
-    at resolution time, not the one at instantiation time.
-    """
+    """Resolve a source declaration."""
 
     @abstractmethod
     def resolver_func(
-        self, unresolved_src_path: UnresolvedPath
-    ) -> Tuple[Path | None, OutcomeDescription]:
-        """
-        Resolver function type blueprint.
-        Each function takes an unresolved source path and returns a tuple of:
-        - The resolved Path or None if it cannot resolve.
-        - A string describing the resolution method used.
-        """
+        self, source: SourceFile
+    ) -> tuple[Path | None, OutcomeDescription]:
+        """Return the matching path or ``None``, with a description of the outcome."""
         ...
 
-    def __call__(
-        self, unresolved_src_path: UnresolvedPath
-    ) -> Tuple[Path | None, OutcomeDescription]:
-        """Make the class instance callable, delegating to resolver_func."""
-        return self.resolver_func(unresolved_src_path)
+    def __call__(self, source: SourceFile) -> tuple[Path | None, OutcomeDescription]:
+        """Resolve the source declaration with this step."""
+        return self.resolver_func(source)
 
 
 class SearchPathsResolutionStep(AbstractResolutionStep):
-    """
-    This step uses a list of search paths to look for source files.
-    """
+    """Search for the exact path in the order the directories were configured."""
 
-    _search_paths: list[Path] = []
+    def __init__(self) -> None:
+        self._search_paths: list[Path] = []
 
     def add_search_paths(self, *paths: Path) -> None:
         """
@@ -66,11 +56,11 @@ class SearchPathsResolutionStep(AbstractResolutionStep):
 
     @override
     def resolver_func(
-        self, unresolved_src_path: UnresolvedPath
-    ) -> Tuple[Path | None, OutcomeDescription]:
-        """Resolve the given unresolved source path by searching in the configured search paths."""
+        self, source: SourceFile
+    ) -> tuple[Path | None, OutcomeDescription]:
+        """Resolve the source in the configured search paths."""
         for d in self._search_paths:
-            candidate = d / unresolved_src_path
+            candidate = d / source.unresolved_src_path
             if candidate.exists():
                 return candidate, "File was found in search paths"
 
@@ -85,15 +75,18 @@ class SearchPathsResolutionStep(AbstractResolutionStep):
 
 
 class GnatDirManifestResolutionStep(AbstractResolutionStep):
-    """
-    Resolution step that checks if a path exists in GNAT directory manifest.
-    This step handles files that are listed in the GNAT manifest file.
+    """Resolve manifest-listed root files in GNAT source checkouts for internal
+    AdaCore codebases.
     """
 
     @override
     def resolver_func(
-        self, unresolved_src_path: UnresolvedPath
-    ) -> Tuple[Path | None, OutcomeDescription]:
+        self, source: SourceFile
+    ) -> tuple[Path | None, OutcomeDescription]:
+        if source.adacore_subdir is not None:
+            return None, "Source specifies an AdaCore checkout subdirectory"
+
+        unresolved_src_path = source.unresolved_src_path
         gnatdir = get_gnatdir()
         manifest = read_manifest(gnatdir)
 
@@ -121,53 +114,98 @@ class GnatDirManifestResolutionStep(AbstractResolutionStep):
 
 
 class GnatDirLibsResolutionStep(AbstractResolutionStep):
-    """
-    Resolution step that checks if a file exists in GNAT runtime library directories.
-    This step handles files in hie, libgnarl, and libgnat subdirectories.
-    """
+    """Resolve a source in the GNAT checkout subdirectory given by ``adacore_subdir``."""
 
     @override
     def resolver_func(
-        self, unresolved_src_path: UnresolvedPath
-    ) -> Tuple[Path | None, OutcomeDescription]:
-        gnatdir = get_gnatdir()
-        lib_dirs = ("hie", "libgnarl", "libgnat")
+        self, source: SourceFile
+    ) -> tuple[Path | None, OutcomeDescription]:
+        adacore_subdir = source.adacore_subdir
+        if adacore_subdir is None:
+            return None, "Source has no AdaCore checkout subdirectory hint"
 
-        # Check if path starts with one of the library directories
+        unresolved_src_path = source.unresolved_src_path
+        gnatdir = get_gnatdir()
         if not gnatdir or not unresolved_src_path.parts:
             return None, "No GNAT dir configured or empty path"
 
-        if unresolved_src_path.parts[0] not in lib_dirs:
-            return None, "Path does not start with GNAT lib dir (hie/libgnarl/libgnat)"
-
-        # Construct and verify the path
-        resolved_path = gnatdir / unresolved_src_path
-        if resolved_path.exists():
+        candidate = gnatdir / adacore_subdir / unresolved_src_path
+        if candidate.is_file():
             return (
-                resolved_path,
-                "File was found in GNAT runtime libs (hie/libgnarl/libgnat)",
+                candidate,
+                f"Source found in GNAT checkout subdirectory {adacore_subdir}",
             )
-        else:
-            return None, "File expected in GNAT libs but not found on disk"
+        return None, f"Source not found in GNAT checkout subdirectory {adacore_subdir}"
 
 
 class GccDirResolutionStep(AbstractResolutionStep):
-    """
-    Resolution step that checks if a file exists in GCC directory.
-    """
+    """Resolve sources in the internal GCC checkout."""
 
     @override
     def resolver_func(
-        self, unresolved_src_path: UnresolvedPath
-    ) -> Tuple[Path | None, OutcomeDescription]:
+        self, source: SourceFile
+    ) -> tuple[Path | None, OutcomeDescription]:
         gccdir = get_gccdir()
 
         if not gccdir:
             return None, "No GCC dir configured"
 
         # Construct and verify the path
-        resolved_path = gccdir / unresolved_src_path
+        resolved_path = (
+            gccdir / (source.adacore_subdir or Path()) / source.unresolved_src_path
+        )
         if resolved_path.exists():
-            return resolved_path, "File was found in GCC root dir"
+            return resolved_path, "File was found in the GCC checkout"
         else:
             return None, "File not found in GCC dir"
+
+
+class RuntimeInstallationResolutionStep(AbstractResolutionStep):
+    """Supply missing sources from a compatible, previously installed runtime.
+
+    Search each configured root with an ``ada_source_path`` file recursively
+    and in registration order. Installed Ada sources use their final names,
+    so a request for ``s-secsta__zfp.adb`` searches for ``s-secsta.adb``.
+    Raise ``ValueError`` if a root contains more than one matching file.
+    """
+
+    def __init__(self) -> None:
+        self._search_paths: list[Path] = []
+
+    def add_search_paths(self, *paths: Path) -> None:
+        """Register candidate runtime roots in search order."""
+        self._search_paths.extend(paths)
+
+    @override
+    def resolver_func(
+        self, source: SourceFile
+    ) -> tuple[Path | None, OutcomeDescription]:
+        unresolved_src_path = source.unresolved_src_path
+        if unresolved_src_path.is_absolute() or not unresolved_src_path.name:
+            return None, "Not a relative source filename"
+
+        filename = unresolved_src_path.name
+        if unresolved_src_path.suffix in (".ads", ".adb"):
+            filename = dest_name(unresolved_src_path).name
+
+        pattern = escape(filename)
+        for root in self._search_paths:
+            if not (root / "ada_source_path").is_file():
+                continue
+
+            matches = [path for path in root.rglob(pattern) if path.is_file()]
+            if len(matches) > 1:
+                paths = "\n".join(f"  - {path}" for path in sorted(matches))
+                raise ValueError(
+                    f"Ambiguous source {unresolved_src_path} in installed runtime "
+                    f"{root}:\n{paths}"
+                )
+            if matches:
+                candidate = matches[0]
+                if filename != unresolved_src_path.name:
+                    log.warning(
+                        f"No match for {unresolved_src_path}. Using {candidate}."
+                    )
+                return candidate, f"Source found in installed runtime {root}"
+
+        return None, "File not found through installed runtimes."
