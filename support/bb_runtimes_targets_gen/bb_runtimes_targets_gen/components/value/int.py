@@ -4,6 +4,7 @@
 
 """'Value support for integer types."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -23,6 +24,7 @@ class ValueInt(SourcesAndFlagsComponent):
             "s-valuei.ads",
             "s-valuei.adb",
             "s-valuns.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -32,6 +34,7 @@ class ValueIntLL(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-vallli.ads",
             "s-valllu.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -41,4 +44,5 @@ class ValueIntLLL(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-valllli.ads",
             "s-vallllu.ads",
+            adacore_subdir=Path("libgnat"),
         )

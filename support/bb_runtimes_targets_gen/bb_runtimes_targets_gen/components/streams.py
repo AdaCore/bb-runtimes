@@ -4,6 +4,7 @@
 
 """Ada.Streams support."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -22,20 +23,17 @@ class Streams(SourcesAndFlagsComponent):
             "s-stratt.ads",
             "s-statxd.ads",
             "s-statxd.adb",
+            adacore_subdir=Path("libgnat"),
         )
 
 
 class StreamsNoCheri(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "s-stratt.adb",
-        )
+        self.add_gnat_source("s-stratt.adb", adacore_subdir=Path("libgnat"))
 
 
 class StreamsCheri(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "s-stratt__cheri.adb",
-        )
+        self.add_gnat_source("s-stratt__cheri.adb", adacore_subdir=Path("libgnat"))

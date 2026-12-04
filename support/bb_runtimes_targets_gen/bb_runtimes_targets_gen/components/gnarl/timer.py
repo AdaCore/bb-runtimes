@@ -4,6 +4,7 @@
 
 """Hardware timer width GNARL components."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -22,6 +23,7 @@ class GnarlTimer32(SourcesAndFlagsComponent):
                 self.add_gnarl_sources(
                     "s-bbbosu__timer-32.ads",
                     "s-bbtime__timer-32.adb",
+                    adacore_subdir=Path("hie"),
                 )
 
 
@@ -34,4 +36,5 @@ class GnarlTimer64(SourcesAndFlagsComponent):
                 self.add_gnarl_sources(
                     "s-bbbosu__timer-64.ads",
                     "s-bbtime__timer-64.adb",
+                    adacore_subdir=Path("hie"),
                 )

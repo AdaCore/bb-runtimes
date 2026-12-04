@@ -4,6 +4,7 @@
 
 """'Value support for floating-point types."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -22,4 +23,5 @@ class ValueFloat(SourcesAndFlagsComponent):
             "s-valflt.ads",
             "s-vallfl.ads",
             "s-valllf.ads",
+            adacore_subdir=Path("libgnat"),
         )

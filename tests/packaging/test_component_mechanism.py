@@ -136,6 +136,22 @@ def test_default_contribute_adds_nothing():
     assert SourcesAndFlagsComponent().get_sources(t, p) == []
 
 
+def test_source_helpers_preserve_the_missing_source_predicate():
+    def allow_missing() -> bool:
+        return True
+
+    class _Sources(SourcesAndFlagsComponent):
+        @override
+        def contribute(self, target: AbstractTarget, profile: Profile) -> None:
+            self.add_gnat_source("one.ads", allow_missing=allow_missing)
+            self.add_gnat_sources("two.ads", allow_missing=allow_missing)
+            self.add_gnarl_source("three.ads", allow_missing=allow_missing)
+            self.add_gnarl_sources("four.ads", allow_missing=allow_missing)
+
+    sources = _Sources().get_sources(_some_target(), _LIGHT)
+    assert [source.allow_missing for source in sources] == [allow_missing] * 4
+
+
 def test_registering_from_init_raises():
     """Entries have one home. Outside a contribute run there is no buffer to
     write to, so registering from __init__ fails at construction rather than

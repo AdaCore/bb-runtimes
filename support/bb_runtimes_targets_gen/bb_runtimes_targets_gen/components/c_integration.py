@@ -4,6 +4,7 @@
 
 """C library integration variants."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -24,12 +25,11 @@ class AdaLibc(SourcesAndFlagsComponent):
             "s-cmallo.adb",
             "s-cstrle.ads",
             "s-cstrle.adb",
+            adacore_subdir=Path("hie"),
         )
 
 
 class Newlib(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "newlib-bb.c",
-        )
+        self.add_gnat_source("newlib-bb.c", adacore_subdir=Path("hie"))

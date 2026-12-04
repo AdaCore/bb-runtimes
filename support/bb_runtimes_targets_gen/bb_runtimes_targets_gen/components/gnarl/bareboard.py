@@ -4,6 +4,7 @@
 
 """Bareboard GNARL component."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -13,6 +14,8 @@ from rts_prebuilder.abstract_infrastructure import (
     SourcesAndFlagsComponent,
 )
 
+from ..source_policy import allow_missing_without_gnat_checkout
+
 
 class GnarlBareboard(SourcesAndFlagsComponent):
     @override
@@ -20,18 +23,24 @@ class GnarlBareboard(SourcesAndFlagsComponent):
         if target.platform != "bb":
             raise IncompatibleComponent()
 
+        # GNAT versions that define Ada_Interrupt_ID in System.Interrupts
+        # can supply tasking runtimes without System.Interrupt_Types.
+        self.add_gnarl_source(
+            "s-inttyp.ads",
+            adacore_subdir=Path("hie"),
+            allow_missing=allow_missing_without_gnat_checkout,
+        )
+        self.add_gnarl_source("a-interr.ads", adacore_subdir=Path("libgnarl"))
         self.add_gnarl_sources(
-            "hie/s-inttyp.ads",
-            "a-interr.ads",
             "a-interr__raven.adb",
-            "hie/a-exetim.ads",
+            "a-exetim.ads",
             "a-exetim.adb",
-            "hie/a-extiin.ads",
+            "a-extiin.ads",
             "a-extiin.adb",
-            "hie/a-reatim.ads",
-            "hie/a-reatim.adb",
-            "hie/a-rttiev.ads",
-            "hie/a-rttiev.adb",
+            "a-reatim.ads",
+            "a-reatim.adb",
+            "a-rttiev.ads",
+            "a-rttiev.adb",
             "s-bbexti.ads",
             "s-bbexti.adb",
             "s-bbinte.ads",
@@ -48,14 +57,15 @@ class GnarlBareboard(SourcesAndFlagsComponent):
             "s-bcprmu.ads",
             "s-bcprmu.adb",
             "s-interr__raven.ads",
-            "hie/s-interr.adb",
-            "hie/s-multip.ads",
-            "hie/s-multip.adb",
+            "s-interr.adb",
+            "s-multip.ads",
+            "s-multip.adb",
             "s-taprop__bb.adb",
-            "hie/s-taprop.ads",
+            "s-taprop.ads",
             "s-taspri.ads",
-            "hie/s-tpobmu.adb",
+            "s-tpobmu.adb",
             "s-trahoo.ads",
             "s-trahoo.adb",
             "s-osinte.ads",
+            adacore_subdir=Path("hie"),
         )

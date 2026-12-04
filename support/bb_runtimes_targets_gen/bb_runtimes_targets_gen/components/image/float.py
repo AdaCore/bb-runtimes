@@ -4,6 +4,7 @@
 
 """'Image support for floating-point types."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -22,4 +23,5 @@ class ImageFloat(SourcesAndFlagsComponent):
             "s-imgflt.ads",
             "s-imglfl.ads",
             "s-imgllf.ads",
+            adacore_subdir=Path("libgnat"),
         )

@@ -43,9 +43,9 @@ so it includes also the types of function parameters.
 # Reminder: If you need to import an external dependency,
 #           then you're doing something wrong. (See above rules)
 
-from .common.resolver_core import SourcePathResolver
+from .common.resolver_core import SourcePathResolver, SourceResolutionError
 from .common.default_resolver import DefaultSourcePathResolver
-from .common.resolver_steps import AbstractResolutionStep, OutcomeDescription
+from .common.resolvers import AbstractResolutionStep, OutcomeDescription
 from .common.source_file import (
     SourceFile,
     TemplateFile,
@@ -84,6 +84,7 @@ __all__ = [
     # Interface classes
     "EngineToInfrastructureInterface",
     "SourcePathResolver",
+    "SourceResolutionError",
     "DefaultSourcePathResolver",
     "AbstractResolutionStep",
     "OutcomeDescription",

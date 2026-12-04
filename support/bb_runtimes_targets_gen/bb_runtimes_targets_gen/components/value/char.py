@@ -4,6 +4,7 @@
 
 """'Value support for character types."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -19,6 +20,7 @@ class ValueChar(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-valcha.ads",
             "s-valcha.adb",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -28,4 +30,5 @@ class ValueWideChar(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-valwch.ads",
             "s-valwch.adb",
+            adacore_subdir=Path("libgnat"),
         )

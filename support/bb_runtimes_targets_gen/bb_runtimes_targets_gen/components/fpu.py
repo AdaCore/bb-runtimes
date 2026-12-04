@@ -4,6 +4,7 @@
 
 """Floating-point attribute support core."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -22,4 +23,5 @@ class Fpu(SourcesAndFlagsComponent):
             "s-fatflt.ads",
             "s-fatlfl.ads",
             "s-fatllf.ads",
+            adacore_subdir=Path("libgnat"),
         )

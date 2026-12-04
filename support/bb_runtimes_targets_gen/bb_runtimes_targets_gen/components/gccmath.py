@@ -4,6 +4,7 @@
 
 """GCC soft-float math bindings."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -43,4 +44,5 @@ class GccMath(SourcesAndFlagsComponent):
                     "s-gtidi3.ads",
                     "s-gtidi3.adb",
                     "s-gtumo4.ads",
+                    adacore_subdir=Path("hie"),
                 )

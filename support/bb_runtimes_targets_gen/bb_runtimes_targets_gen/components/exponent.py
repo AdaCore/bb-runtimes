@@ -4,6 +4,7 @@
 
 """Exponentiation ("**") support."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -26,6 +27,7 @@ class ExponentInt(SourcesAndFlagsComponent):
             "s-exnint.ads",
             "s-expint.ads",
             "s-expuns.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -36,6 +38,7 @@ class ExponentIntLL(SourcesAndFlagsComponent):
             "s-exnlli.ads",
             "s-explli.ads",
             "s-expllu.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -46,6 +49,7 @@ class ExponentIntLLL(SourcesAndFlagsComponent):
             "s-exnllli.ads",
             "s-expllli.ads",
             "s-explllu.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -55,6 +59,7 @@ class ExponentMod(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-expmod.ads",
             "s-expmod.adb",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -67,4 +72,5 @@ class ExponentFloat(SourcesAndFlagsComponent):
             "s-exnflt.ads",
             "s-exnlfl.ads",
             "s-exnllf.ads",
+            adacore_subdir=Path("libgnat"),
         )

@@ -4,6 +4,7 @@
 
 """Ada containers support (embedded profile)."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -108,4 +109,5 @@ class Containers(SourcesAndFlagsComponent):
             "a-rbtgso.adb",
             "a-rbtgso.ads",
             "a-iteint.ads",
+            adacore_subdir=Path("libgnat"),
         )

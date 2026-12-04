@@ -4,6 +4,7 @@
 
 """Shared attribute-support utilities (float core, case folding)."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -25,6 +26,7 @@ class UtilsFloat(SourcesAndFlagsComponent):
             "s-powflt.ads",
             "s-powlfl.ads",
             "s-powllf.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -40,6 +42,7 @@ class UtilsFloatFma(SourcesAndFlagsComponent):
             "s-powflt.ads",
             "s-powlfl.ads",
             "s-powllf.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -49,6 +52,7 @@ class UtilsCaseUtil(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-casuti.ads",
             "s-casuti.adb",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -58,4 +62,5 @@ class UtilsCaseUtilNss(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-cautns.ads",
             "s-cautns.adb",
+            adacore_subdir=Path("libgnat"),
         )

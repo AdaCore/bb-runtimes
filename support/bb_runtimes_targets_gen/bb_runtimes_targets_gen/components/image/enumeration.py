@@ -4,6 +4,7 @@
 
 """'Image support for enumeration types."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -22,4 +23,5 @@ class ImageEnum(SourcesAndFlagsComponent):
             "s-imen16.ads",
             "s-imen32.ads",
             "s-imenu8.ads",
+            adacore_subdir=Path("libgnat"),
         )

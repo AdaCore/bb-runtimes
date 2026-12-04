@@ -4,6 +4,7 @@
 
 """'Value support for enumeration types."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -22,4 +23,5 @@ class ValueEnum(SourcesAndFlagsComponent):
             "s-vaen16.ads",
             "s-vaen32.ads",
             "s-vaenu8.ads",
+            adacore_subdir=Path("libgnat"),
         )

@@ -4,6 +4,7 @@
 
 """QNX GNARL component."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -21,10 +22,13 @@ class GnarlQnx(SourcesAndFlagsComponent):
             raise IncompatibleComponent()
 
         self.add_gnarl_sources(
-            "libgnarl/a-reatim.ads",
-            "libgnarl/a-reatim.adb",
-            "s-multip__raven-default.ads",
-            "s-taspri__posix.ads",
+            "a-reatim.ads",
+            "a-reatim.adb",
+            adacore_subdir=Path("libgnarl"),
+        )
+        self.add_gnarl_source("s-multip__raven-default.ads", adacore_subdir=Path("hie"))
+        self.add_gnarl_source("s-taspri__posix.ads", adacore_subdir=Path("libgnarl"))
+        self.add_gnarl_sources(
             "s-osinte__qnx-light-tasking.ads",
             "s-osinte__qnx-light-tasking.adb",
             "s-oslock__qnx-light-tasking.ads",
@@ -32,7 +36,11 @@ class GnarlQnx(SourcesAndFlagsComponent):
             "s-taprop__qnx-light-tasking.adb",
             "s-tpopsp__posix-raven-cert.adb",
             "s-musplo.adb",
-            "libgnarl/s-tpobmu.adb",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnarl_source("s-tpobmu.adb", adacore_subdir=Path("libgnarl"))
+        self.add_gnarl_sources(
             "s-c_time.ads",
             "s-c_time.adb",
+            adacore_subdir=Path("libgnat"),
         )

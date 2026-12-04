@@ -585,7 +585,12 @@ class SourcesAndFlagsComponent:
 
     @final
     def append_sources_for_dir(
-        self, subdir: Path, *sources: Path, replace_channel: bool = False
+        self,
+        subdir: Path,
+        *sources: Path,
+        replace_channel: bool = False,
+        adacore_subdir: Path | None = None,
+        allow_missing: Callable[[], bool] | None = None,
     ) -> None:
         """Append sources that all install into ``subdir``, marking each path
         unresolved so the caller does not have to."""
@@ -593,7 +598,10 @@ class SourcesAndFlagsComponent:
         self.append_sources(
             *[
                 (TemplateFile if src.suffix == TEMPLATE_EXT else SourceFile)(
-                    dest_subdir=subdir, unresolved_src_path=src
+                    dest_subdir=subdir,
+                    unresolved_src_path=src,
+                    adacore_subdir=adacore_subdir,
+                    allow_missing=allow_missing,
                 )
                 for src in unresolved_paths_list
             ],
@@ -617,17 +625,49 @@ class SourcesAndFlagsComponent:
         )
 
     @final
-    def add_gnarl_sources(self, *sources: str, replace_channel: bool = False) -> None:
-        """Register libgnarl source files, which install under ``gnarl``."""
+    def add_gnarl_sources(
+        self,
+        *sources: str,
+        replace_channel: bool = False,
+        adacore_subdir: Path | None = None,
+        allow_missing: Callable[[], bool] | None = None,
+    ) -> None:
+        """Register sources for installation under ``gnarl``.
+
+        :param sources: Source paths to resolve.
+        :param replace_channel: Clear this component's existing source registrations first.
+        :param adacore_subdir: Subdirectory of the internal AdaCore checkout to search.
+        :param allow_missing: Predicate to call when the resolver cannot find a source.
+        """
         self.append_sources_for_dir(
-            Path("gnarl"), *[Path(s) for s in sources], replace_channel=replace_channel
+            Path("gnarl"),
+            *[Path(s) for s in sources],
+            replace_channel=replace_channel,
+            adacore_subdir=adacore_subdir,
+            allow_missing=allow_missing,
         )
 
     @final
-    def add_gnat_sources(self, *sources: str, replace_channel: bool = False) -> None:
-        """Register libgnat source files, which install under ``gnat``."""
+    def add_gnat_sources(
+        self,
+        *sources: str,
+        replace_channel: bool = False,
+        adacore_subdir: Path | None = None,
+        allow_missing: Callable[[], bool] | None = None,
+    ) -> None:
+        """Register sources for installation under ``gnat``.
+
+        :param sources: Source paths to resolve.
+        :param replace_channel: Clear this component's existing source registrations first.
+        :param adacore_subdir: Subdirectory of the internal AdaCore checkout to search.
+        :param allow_missing: Predicate to call when the resolver cannot find a source.
+        """
         self.append_sources_for_dir(
-            Path("gnat"), *[Path(s) for s in sources], replace_channel=replace_channel
+            Path("gnat"),
+            *[Path(s) for s in sources],
+            replace_channel=replace_channel,
+            adacore_subdir=adacore_subdir,
+            allow_missing=allow_missing,
         )
 
     @final
@@ -635,8 +675,11 @@ class SourcesAndFlagsComponent:
         self,
         subdir: Path,
         source: str,
-        dest_name: str | None,
+        *,
+        dest_name: str | None = None,
         replace_channel: bool = False,
+        adacore_subdir: Path | None = None,
+        allow_missing: Callable[[], bool] | None = None,
     ) -> None:
         """Register a single source into ``subdir``, under ``dest_name`` or
         under its own name."""
@@ -645,25 +688,51 @@ class SourcesAndFlagsComponent:
                 dest_subdir=subdir,
                 unresolved_src_path=UnresolvedPath(Path(source)),
                 dest_path=Path(dest_name) if dest_name is not None else None,
+                adacore_subdir=adacore_subdir,
+                allow_missing=allow_missing,
             ),
             replace_channel=replace_channel,
         )
 
     @final
     def add_gnat_source(
-        self, source: str, dest_name: str | None = None, replace_channel: bool = False
+        self,
+        source: str,
+        *,
+        dest_name: str | None = None,
+        replace_channel: bool = False,
+        adacore_subdir: Path | None = None,
+        allow_missing: Callable[[], bool] | None = None,
     ) -> None:
-        """Register one libgnat source, installed under ``dest_name`` or under
-        its own name."""
-        self._add_source_to_dir(Path("gnat"), source, dest_name, replace_channel)
+        """Register a GNAT source with an optional hint for internal AdaCore checkouts."""
+        self._add_source_to_dir(
+            Path("gnat"),
+            source,
+            dest_name=dest_name,
+            replace_channel=replace_channel,
+            adacore_subdir=adacore_subdir,
+            allow_missing=allow_missing,
+        )
 
     @final
     def add_gnarl_source(
-        self, source: str, dest_name: str | None = None, replace_channel: bool = False
+        self,
+        source: str,
+        *,
+        dest_name: str | None = None,
+        replace_channel: bool = False,
+        adacore_subdir: Path | None = None,
+        allow_missing: Callable[[], bool] | None = None,
     ) -> None:
-        """Register one libgnarl source, installed under ``dest_name`` or under
-        its own name."""
-        self._add_source_to_dir(Path("gnarl"), source, dest_name, replace_channel)
+        """Register a GNARL source with an optional hint for internal AdaCore checkouts."""
+        self._add_source_to_dir(
+            Path("gnarl"),
+            source,
+            dest_name=dest_name,
+            replace_channel=replace_channel,
+            adacore_subdir=adacore_subdir,
+            allow_missing=allow_missing,
+        )
 
     # --- typed queries (thin wrappers over _collect) ------------------------
 

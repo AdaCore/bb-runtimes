@@ -12,7 +12,8 @@ from rts_prebuilder.base_types import UnresolvedPath
 from rts_prebuilder.end_user_data.logger import get_logger
 from rts_prebuilder.end_user_data.metadata import get_metadata_dir
 
-from .resolver_steps import AbstractResolutionStep, OutcomeDescription
+from .resolvers import AbstractResolutionStep, OutcomeDescription
+from .source_file import TEMPLATE_EXT, SourceFile, TemplateFile
 
 log = get_logger(__name__)
 
@@ -43,17 +44,20 @@ class ResolutionRecord:
     outcome: OutcomeDescription
 
 
-class SourcePathResolver(ABC):
-    """
-    Resolver engine for resolving source paths and recording resolution metadata.
+class SourceResolutionError(FileNotFoundError):
+    """The resolver could not find a declared source."""
 
-    Must be provided with resolver steps to use.
+
+class SourcePathResolver(ABC):
+    """Resolve source declarations and paths and record resolution metadata.
+
+    Resolution steps search for relative paths. To select a specific source
+    file, use an absolute path to bypass the search.
     """
 
     _resolvers_steps: list[AbstractResolutionStep]
     """
-    List of resolver steps to try in order.
-    Each function takes an unresolved source path and returns a resolved Path or None if it cannot resolve.
+    Resolution steps to try in order with the source declaration.
     """
 
     _resolution_records: list[ResolutionRecord]
@@ -87,13 +91,23 @@ class SourcePathResolver(ABC):
         """
         self._resolvers_steps = resolvers
 
-    def resolve(self, unresolved_src_path: UnresolvedPath) -> Path:
-        """
-        Resolve the given unresolved source path to a full path.
+    def resolve(self, unresolved_src_path: UnresolvedPath | SourceFile) -> Path:
+        """Resolve a source declaration or an unresolved path.
 
-        :param unresolved_src_path: The unresolved source path to resolve.
-        :return: The resolved full path.
+        :param unresolved_src_path: Source declaration with optional checkout metadata, or a path.
+            An absolute path bypasses the search.
         """
+        if isinstance(unresolved_src_path, SourceFile):
+            source = unresolved_src_path
+        else:
+            # A path-only lookup has no install destination.
+            source_type = (
+                TemplateFile
+                if unresolved_src_path.suffix == TEMPLATE_EXT
+                else SourceFile
+            )
+            source = source_type(unresolved_src_path, dest_path=Path())
+        path = source.unresolved_src_path
 
         resolved_path: Path | None = None
         outcome_str = "No resolution attempted"
@@ -101,19 +115,22 @@ class SourcePathResolver(ABC):
         # was attempted should resolution fail entirely.
         tried: list[tuple[str, OutcomeDescription]] = []
 
-        if unresolved_src_path.is_absolute():
-            # Input path is already resolved
-            resolved_path = unresolved_src_path
+        if path.is_absolute():
+            if not path.exists():
+                raise SourceResolutionError(
+                    f"Absolute source path does not exist: {path}"
+                )
+            resolved_path = path
             outcome_str = "Path was already absolute, no resolution needed"
 
         else:
             # Try each resolver in order
             for resolver_step in self._resolvers_steps:
-                result, outcome_str = resolver_step(unresolved_src_path)
+                result, outcome_str = resolver_step(source)
                 tried.append((resolver_step.__class__.__name__, outcome_str))
                 log.debug(
                     "Resolving %s: step %s returned outcome: %s",
-                    f"../{unresolved_src_path.name}",
+                    f"../{path.name}",
                     resolver_step.__class__.__name__,
                     outcome_str,
                 )
@@ -125,23 +142,21 @@ class SourcePathResolver(ABC):
 
         if resolved_path is None:
             outcomes = "\n".join(f"  - {name}: {outcome}" for name, outcome in tried)
-            raise FileNotFoundError(
-                f"No resolver step could resolve path: {unresolved_src_path}\n"
+            raise SourceResolutionError(
+                f"No resolver step could resolve path: {path}\n"
                 f"Resolution steps tried (in order):\n{outcomes}"
             )
 
-        self.record_resolution_with_metadata(
-            unresolved_src_path, resolved_path, outcome_str
-        )
+        self.record_resolution_with_metadata(path, resolved_path, outcome_str)
 
         return resolved_path
 
-    def resolve_and_readtext(self, unresolved_src_path: UnresolvedPath) -> str:
-        """
-        Resolve the given unresolved source path and read its content.
+    def resolve_and_readtext(
+        self, unresolved_src_path: UnresolvedPath | SourceFile
+    ) -> str:
+        """Resolve a source declaration or path and read the matching file as text.
 
-        :param unresolved_src_path: The unresolved source path to resolve.
-        :return: Text content.
+        :param unresolved_src_path: Source declaration or path passed to ``resolve()``.
         """
         return self.resolve(unresolved_src_path).read_text()
 

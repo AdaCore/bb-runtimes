@@ -4,6 +4,7 @@
 
 """Packed array support."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -123,6 +124,7 @@ class Pack(SourcesAndFlagsComponent):
             "s-pack62.adb",
             "s-pack63.ads",
             "s-pack63.adb",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -242,4 +244,5 @@ class Pack64(SourcesAndFlagsComponent):
             "s-pack126.adb",
             "s-pack127.ads",
             "s-pack127.adb",
+            adacore_subdir=Path("libgnat"),
         )

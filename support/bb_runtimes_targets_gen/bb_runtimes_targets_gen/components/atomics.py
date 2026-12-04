@@ -5,6 +5,7 @@
 """Atomic primitives support."""
 
 from enum import Enum, auto
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -29,20 +30,17 @@ class Atomics(SourcesAndFlagsComponent):
             "s-atopri.adb",
             "s-atocou__builtin.adb",
             "s-atocou.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
 class Atomics32(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "s-atopri__32.ads",
-        )
+        self.add_gnat_source("s-atopri__32.ads", adacore_subdir=Path("libgnat"))
 
 
 class Atomics64(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "s-atopri.ads",
-        )
+        self.add_gnat_source("s-atopri.ads", adacore_subdir=Path("libgnat"))

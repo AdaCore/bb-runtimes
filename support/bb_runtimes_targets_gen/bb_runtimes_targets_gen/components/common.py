@@ -4,6 +4,7 @@
 
 """Core runtime sources shared by every profile."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -11,6 +12,8 @@ from rts_prebuilder.abstract_infrastructure import (
     Profile,
     SourcesAndFlagsComponent,
 )
+
+from .source_policy import allow_missing_without_gnat_checkout
 
 
 class Common(SourcesAndFlagsComponent):
@@ -75,8 +78,6 @@ class Common(SourcesAndFlagsComponent):
             "s-caun32.adb",
             "s-caun64.ads",
             "s-caun64.adb",
-            "s-elaall.ads",
-            "s-elaall.adb",
             "s-geveop.ads",
             "s-geveop.adb",
             "s-imagei.ads",
@@ -110,25 +111,39 @@ class Common(SourcesAndFlagsComponent):
             "text_io.ads",
             "unchconv.ads",
             "unchdeal.ads",
+            adacore_subdir=Path("libgnat"),
+        )
+        # GNAT requires this unit for No_Standard_Allocators_After_Elaboration.
+        # Installed bareboard profiles can omit it if they do not use that restriction.
+        allow_missing = (
+            allow_missing_without_gnat_checkout if platform == "bb" else None
+        )
+        self.add_gnat_sources(
+            "s-elaall.ads",
+            "s-elaall.adb",
+            adacore_subdir=Path("libgnat"),
+            allow_missing=allow_missing,
         )
         match platform:
             case "bb":
                 self.add_gnat_sources(
-                    "hie/a-textio.ads",
+                    "a-textio.ads",
                     "g-io__zfp.ads",
                     "g-io__zfp.adb",
                     "g-io-put__bb.adb",
                     "s-bb.ads",
                     "s-macres.ads",
                     "s-textio.ads",
+                    adacore_subdir=Path("hie"),
                 )
             case "deos":
+                self.add_gnat_source("exit.c")
                 self.add_gnat_sources(
-                    "exit.c",
                     "g-io__c.ads",
                     "a-textio__deos.ads",
                     "a-textio__deos.adb",
                     "s-macres.ads",
+                    adacore_subdir=Path("hie"),
                 )
             case "freertos":
                 self.add_gnat_sources(
@@ -140,10 +155,11 @@ class Common(SourcesAndFlagsComponent):
                     "g-io__zfp.ads",
                     "g-io__zfp.adb",
                     "g-io-put.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "linux":
                 self.add_gnat_sources(
-                    "hie/a-textio.ads",
+                    "a-textio.ads",
                     "a-textio__libc.adb",
                     "g-io__zfp.ads",
                     "g-io__zfp.adb",
@@ -151,11 +167,12 @@ class Common(SourcesAndFlagsComponent):
                     "s-macres.ads",
                     "s-textio__libc.ads",
                     "s-textio__libc.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "lynx":
+                self.add_gnat_source("exit.c")
                 self.add_gnat_sources(
-                    "exit.c",
-                    "hie/a-textio.ads",
+                    "a-textio.ads",
                     "a-textio__lynxos178.adb",
                     "g-io__zfp.ads",
                     "g-io__zfp.adb",
@@ -163,51 +180,53 @@ class Common(SourcesAndFlagsComponent):
                     "s-macres.ads",
                     "s-textio__libc.ads",
                     "s-textio__lynxos178.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "pikeos":
+                self.add_gnat_source("a-textio.ads", adacore_subdir=Path("hie"))
+                self.add_gnat_source("exit.c")
                 self.add_gnat_sources(
-                    "hie/a-textio.ads",
-                    "exit.c",
                     "g-io__zfp.ads",
                     "g-io__zfp.adb",
                     "g-io-put__bb.adb",
                     "s-macres.ads",
                     "s-parame__large.ads",
-                    "hie/s-parame.adb",
+                    "s-parame.adb",
                     "s-textio.ads",
+                    adacore_subdir=Path("hie"),
                 )
             case "qnx":
+                self.add_gnat_source("exit.c")
                 self.add_gnat_sources(
-                    "exit.c",
                     "g-io__zfp.ads",
                     "g-io__zfp.adb",
                     "g-io-put.adb",
-                    "hie/a-textio.ads",
+                    "a-textio.ads",
                     "a-textio__libc.adb",
                     "s-macres.ads",
                     "s-textio__libc.ads",
                     "s-textio__libc.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "vx7r2cert":
+                self.add_gnat_source("exit.c")
                 self.add_gnat_sources(
-                    "exit.c",
                     "g-io__zfp.ads",
                     "g-io__vxworks7cert.adb",
                     "s-textio__vxworks7cert.ads",
                     "s-textio__vxworks7cert.adb",
-                    "hie/a-textio.ads",
+                    "a-textio.ads",
                     "a-textio__vxworks7cert.adb",
                     "s-macres.ads",
-                    "vx_stack_info.c",
+                    adacore_subdir=Path("hie"),
                 )
+                self.add_gnat_source("vx_stack_info.c")
 
 
 class Common32(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        self.add_gnat_sources(
-            "i-cexten.ads",
-        )
+        self.add_gnat_source("i-cexten.ads", adacore_subdir=Path("libgnat"))
 
 
 class Common64(SourcesAndFlagsComponent):
@@ -223,6 +242,7 @@ class Common64(SourcesAndFlagsComponent):
             "s-imglllu.ads",
             "s-widllli.ads",
             "s-widlllu.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -233,4 +253,5 @@ class CommonCheri(SourcesAndFlagsComponent):
             "i-cheri.ads",
             "i-cheri.adb",
             "i-cheri-exceptions.ads",
+            adacore_subdir=Path("libgnat"),
         )

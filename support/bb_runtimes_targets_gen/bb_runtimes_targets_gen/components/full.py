@@ -4,6 +4,7 @@
 
 """Embedded (full) profile core components."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -31,8 +32,14 @@ class Full(SourcesAndFlagsComponent):
             "a-einuoc.ads",
             "a-einuoc.adb",
             "a-elchha.ads",
+            adacore_subdir=Path("libgnat"),
+        )
+        self.add_gnat_sources(
             "a-elchha__full.adb",
             "a-excach__cert.adb",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnat_sources(
             "a-except.ads",
             "a-except.adb",
             "a-exctra.ads",
@@ -231,8 +238,13 @@ class Full(SourcesAndFlagsComponent):
             "i-pacdec.ads",
             "i-pacdec.adb",
             "ioexcept.ads",
+            adacore_subdir=Path("libgnat"),
+        )
+        self.add_gnat_sources(
             "raise-gcc.c",
             "raise.h",
+        )
+        self.add_gnat_sources(
             "s-addima.ads",
             "s-addima.adb",
             "s-assert.adb",
@@ -245,8 +257,8 @@ class Full(SourcesAndFlagsComponent):
             "s-except.adb",
             "s-exctab.ads",
             "s-exctab.adb",
-            "libgnat/s-finpri.ads",
-            "libgnat/s-finpri.adb",
+            "s-finpri.ads",
+            "s-finpri.adb",
             "s-finroo.ads",
             "s-finroo.adb",
             "s-fore_d.ads",
@@ -267,16 +279,25 @@ class Full(SourcesAndFlagsComponent):
             "s-imad64.ads",
             "s-imagea.ads",
             "s-imagea.adb",
-            "s-init.ads",
-            "s-io.ads",
-            "hie/s-io.adb",
+            adacore_subdir=Path("libgnat"),
+        )
+        self.add_gnat_source("s-init.ads", adacore_subdir=Path("hie"))
+        self.add_gnat_source("s-io.ads", adacore_subdir=Path("libgnat"))
+        self.add_gnat_source("s-io.adb", adacore_subdir=Path("hie"))
+        self.add_gnat_sources(
             "s-mantis.ads",
             "s-mantis.adb",
             "s-mastop.ads",
             "s-mastop.adb",
             "s-memory.ads",
+            adacore_subdir=Path("libgnat"),
+        )
+        self.add_gnat_sources(
             "s-memory__xi.adb",
             "s-oslock.ads",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnat_sources(
             "s-pooglo.ads",
             "s-pooglo.adb",
             "s-pooloc.ads",
@@ -288,15 +309,24 @@ class Full(SourcesAndFlagsComponent):
             "s-rannum.ads",
             "s-rannum.adb",
             "s-ransee.ads",
-            "hie/s-ransee.adb",
+            adacore_subdir=Path("libgnat"),
+        )
+        self.add_gnat_source("s-ransee.adb", adacore_subdir=Path("hie"))
+        self.add_gnat_sources(
             "s-regexp.ads",
             "s-regexp.adb",
             "s-restri.ads",
             "s-restri.adb",
             "s-rident.ads",
             "s-shabig.ads",
-            "hie/s-soflin.ads",
-            "hie/s-soflin.adb",
+            adacore_subdir=Path("libgnat"),
+        )
+        self.add_gnat_sources(
+            "s-soflin.ads",
+            "s-soflin.adb",
+            adacore_subdir=Path("hie"),
+        )
+        self.add_gnat_sources(
             "s-spsufi.ads",
             "s-spsufi.adb",
             "s-stalib.ads",
@@ -313,7 +343,10 @@ class Full(SourcesAndFlagsComponent):
             "s-string.adb",
             "s-tasloc.ads",
             "s-tasloc.adb",
-            "s-traceb__cert.ads",
+            adacore_subdir=Path("libgnat"),
+        )
+        self.add_gnat_source("s-traceb__cert.ads", adacore_subdir=Path("hie"))
+        self.add_gnat_sources(
             "s-traent.ads",
             "s-traent.adb",
             "s-trasym.ads",
@@ -346,31 +379,34 @@ class Full(SourcesAndFlagsComponent):
             "s-wwdenu.adb",
             "s-wwdwch.ads",
             "s-wwdwch.adb",
+            adacore_subdir=Path("libgnat"),
+        )
+        self.add_gnat_sources(
             "tconfig.h",
             "tsystem.h",
+            adacore_subdir=Path("hie"),
         )
         match platform:
             case "bb":
                 self.add_gnat_sources(
                     "adaint-xi.c",
-                    "hie/a-calcon.ads",
-                    "hie/a-calcon.adb",
+                    "a-calcon.ads",
+                    "a-calcon.adb",
                     "a-calclo__bb.adb",
-                    "hie/a-calend.ads",
-                    "hie/a-calend.adb",
+                    "a-calend.ads",
+                    "a-calend.adb",
                     "s-init__bb.adb",
+                    adacore_subdir=Path("hie"),
                 )
             case "pikeos":
-                self.add_gnat_sources(
-                    "s-init__pikeos.adb",
-                )
+                self.add_gnat_source("s-init__pikeos.adb", adacore_subdir=Path("hie"))
 
 
 class FullGcc(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
+        self.add_gnat_source("libgcc/unwind-pe.h")
         self.add_gnat_sources(
-            "libgcc/unwind-pe.h",
             "g-cpp.ads",
             "g-cppexc.ads",
             "g-cppexc.adb",
@@ -378,6 +414,7 @@ class FullGcc(SourcesAndFlagsComponent):
             "g-cppstd.adb",
             "g-cstyin.ads",
             "g-cstyin.adb",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -388,6 +425,7 @@ class Full32(SourcesAndFlagsComponent):
             "a-decima.ads",
             "s-scaval.ads",
             "s-scaval.adb",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -400,4 +438,5 @@ class Full64(SourcesAndFlagsComponent):
             "s-scaval__128.adb",
             "s-fode128.ads",
             "s-fofi128.ads",
+            adacore_subdir=Path("libgnat"),
         )

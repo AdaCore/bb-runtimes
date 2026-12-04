@@ -4,6 +4,7 @@
 
 """Ada.Numerics elementary functions core."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -17,10 +18,8 @@ class Math(SourcesAndFlagsComponent):
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
         platform = target.platform
-        self.add_gnat_sources(
-            "a-nselfu.ads",
-            "a-numaux__ada.ads",
-        )
+        self.add_gnat_source("a-nselfu.ads", adacore_subdir=Path("libgnat"))
+        self.add_gnat_source("a-numaux__ada.ads", adacore_subdir=Path("hie"))
         match platform:
             case "bb":
                 self.add_gnat_sources(
@@ -39,6 +38,7 @@ class Math(SourcesAndFlagsComponent):
                     "s-libm__ada.ads",
                     "s-libm__ada.adb",
                     "s-libpre__ada.ads",
+                    adacore_subdir=Path("hie"),
                 )
             case "deos":
                 self.add_gnat_sources(
@@ -52,7 +52,10 @@ class Math(SourcesAndFlagsComponent):
                     "a-nuaufl__light.ads",
                     "a-nalofl__light.ads",
                     "a-nallfl__light.ads",
-                    "a-naliop__nolibm.ads",
+                    adacore_subdir=Path("hie"),
+                )
+                self.add_gnat_source(
+                    "a-naliop__nolibm.ads", adacore_subdir=Path("libgnat")
                 )
             case "freertos":
                 self.add_gnat_sources(
@@ -71,6 +74,7 @@ class Math(SourcesAndFlagsComponent):
                     "s-libm__ada.ads",
                     "s-libm__ada.adb",
                     "s-libpre__ada.ads",
+                    adacore_subdir=Path("hie"),
                 )
             case "linux":
                 self.add_gnat_sources(
@@ -83,8 +87,9 @@ class Math(SourcesAndFlagsComponent):
                     "a-nllefu__cert.ads",
                     "a-nuaufl__light-float.ads",
                     "a-nalofl__light.ads",
-                    "a-naliop.ads",
+                    adacore_subdir=Path("hie"),
                 )
+                self.add_gnat_source("a-naliop.ads", adacore_subdir=Path("libgnat"))
             case "lynx":
                 self.add_gnat_sources(
                     "a-ngelfu__cert.ads",
@@ -97,8 +102,9 @@ class Math(SourcesAndFlagsComponent):
                     "a-nuaufl__light.ads",
                     "a-nalofl__light.ads",
                     "a-nallfl__light.ads",
-                    "a-naliop.ads",
+                    adacore_subdir=Path("hie"),
                 )
+                self.add_gnat_source("a-naliop.ads", adacore_subdir=Path("libgnat"))
             case "pikeos":
                 self.add_gnat_sources(
                     "a-ngelfu__ada.ads",
@@ -116,6 +122,7 @@ class Math(SourcesAndFlagsComponent):
                     "s-libm__ada.ads",
                     "s-libm__ada.adb",
                     "s-libpre__ada.ads",
+                    adacore_subdir=Path("hie"),
                 )
             case "qnx":
                 self.add_gnat_sources(
@@ -129,8 +136,9 @@ class Math(SourcesAndFlagsComponent):
                     "a-nuaufl__light.ads",
                     "a-nalofl__light.ads",
                     "a-nallfl__light.ads",
-                    "a-naliop.ads",
+                    adacore_subdir=Path("hie"),
                 )
+                self.add_gnat_source("a-naliop.ads", adacore_subdir=Path("libgnat"))
             case "vx7r2cert":
                 self.add_gnat_sources(
                     "a-ngelfu__cert.ads",
@@ -143,5 +151,8 @@ class Math(SourcesAndFlagsComponent):
                     "a-nuaufl__light.ads",
                     "a-nalofl__light.ads",
                     "a-nallfl__light.ads",
-                    "a-naliop__nolibm.ads",
+                    adacore_subdir=Path("hie"),
+                )
+                self.add_gnat_source(
+                    "a-naliop__nolibm.ads", adacore_subdir=Path("libgnat")
                 )

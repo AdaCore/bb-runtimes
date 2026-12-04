@@ -4,6 +4,7 @@
 
 """'Value scanner shared by the real types."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -19,4 +20,5 @@ class ValueReal(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-valuer.ads",
             "s-valuer.adb",
+            adacore_subdir=Path("libgnat"),
         )

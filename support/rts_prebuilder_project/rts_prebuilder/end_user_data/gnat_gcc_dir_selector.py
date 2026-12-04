@@ -2,10 +2,6 @@
 # Copyright (C) 2025-2026, AdaCore
 #
 
-"""Select GNAT and GCC source checkouts for internal AdaCore codebases through
-set_gnatdir and set_gccdir.
-"""
-
 from pathlib import Path
 from typing import Literal
 
@@ -62,7 +58,7 @@ def set_and_check(
 
 
 def set_gccdir(gccdir: Path | None) -> None:
-    """Set the GCC directory"""
+    """For AdaCore internal use only, select the GCC source checkout."""
     global _gcc_dir
     _gcc_dir = set_and_check(gccdir, DEFAULT_GCC_DIR, "gcc")
 
@@ -78,7 +74,7 @@ def get_gccdir() -> Path | None:
 
 
 def set_gnatdir(gnatdir: Path | None) -> None:
-    """Set the GNAT directory"""
+    """For AdaCore internal use only, select the GNAT source checkout."""
     global _gnat_dir
 
     _gnat_dir = set_and_check(gnatdir, DEFAULT_GNAT_DIR, "gnat")

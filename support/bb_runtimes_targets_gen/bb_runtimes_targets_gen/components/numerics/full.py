@@ -4,6 +4,7 @@
 
 """Full-profile additions to the math library."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -24,4 +25,5 @@ class MathFull(SourcesAndFlagsComponent):
             "a-nurear.ads",
             "s-gearop.ads",
             "s-gearop.adb",
+            adacore_subdir=Path("libgnat"),
         )

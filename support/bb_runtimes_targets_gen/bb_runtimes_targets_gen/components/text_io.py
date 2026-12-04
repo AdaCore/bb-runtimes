@@ -4,6 +4,7 @@
 
 """Text_IO channel variants."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -19,9 +20,7 @@ class SystemIO(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnat_sources(
-                    "a-textio__bb.adb",
-                )
+                self.add_gnat_source("a-textio__bb.adb", adacore_subdir=Path("hie"))
 
 
 class Semihosting(SourcesAndFlagsComponent):
@@ -35,4 +34,5 @@ class Semihosting(SourcesAndFlagsComponent):
                     "s-semiho.adb",
                     "s-textio__semihosting.adb",
                     "a-textio__semihosting.adb",
+                    adacore_subdir=Path("hie"),
                 )

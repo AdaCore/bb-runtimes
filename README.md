@@ -34,19 +34,19 @@ List the supported targets:
 python -m bb_runtimes_targets_gen.targets --list-targets
 ```
 
-Generate the runtimes for one target, such as `zynqmp`:
+Generate the Light runtime for Zynq-7000:
 
 ```sh
-python -m bb_runtimes_targets_gen.targets zynqmp \
-    --source-search-path src \
-    --source-search-path ../runtime-sources \
+python -m bb_runtimes_targets_gen.targets zynq7000 \
+    --profiles light \
+    --source-search-path "$PWD/src" \
+    --source-search-path ~/toolchains/arm-elf/arm-eabi/lib/gnat/light-zynq7000 \
     --output-dir generated
 ```
 
-Replace `../runtime-sources` with the directory containing your runtime sources.
+Replace the toolchain path with the `light-zynq7000` directory in your ARM ELF installation.
 Repeat `--source-search-path` for additional source directories.
-The output contains `generated/light-zynqmp`, `generated/light-tasking-zynqmp`,
-and `generated/embedded-zynqmp`.
+The output is `generated/light-zynq7000`.
 
 For more options, run `python -m bb_runtimes_targets_gen.targets --help` or see
 the [user guide](https://bb-runtimes.readthedocs.io/en/latest/user_guides/end_users_guide.html).

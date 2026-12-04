@@ -4,6 +4,7 @@
 
 """Memory operation intrinsics (memcpy & co) when no libc is available."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -19,10 +20,11 @@ class Mem(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-memcom.ads",
             "s-memcom.adb",
-            "hie/s-memcop.ads",
+            "s-memcop.ads",
             "s-memmov.ads",
             "s-memset.ads",
             "s-memset.adb",
+            adacore_subdir=Path("hie"),
         )
 
 
@@ -33,6 +35,7 @@ class MemNoCheri(SourcesAndFlagsComponent):
             "s-memtyp.ads",
             "s-memcop.adb",
             "s-memmov.adb",
+            adacore_subdir=Path("hie"),
         )
 
 
@@ -43,4 +46,5 @@ class MemCheri(SourcesAndFlagsComponent):
             "s-memtyp__cheri.ads",
             "s-memcop__cheri.adb",
             "s-memmov__cheri.adb",
+            adacore_subdir=Path("hie"),
         )

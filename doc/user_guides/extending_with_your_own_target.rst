@@ -65,9 +65,10 @@ Prerequisites
    :class: bb-runtimes-specific
 
    Your extension can reuse the ``bb_runtimes_targets_gen`` engine interface,
-   target bases, profile factories and components. Supply your own source directories with
-   ``--source-search-path`` and register your target instances from your own
-   entry point, as described in :ref:`step 4 <extenders_step_use>`.
+   target bases, profile factories and components. Supply your source directories
+   with ``--source-search-path``. See :ref:`how the resolver finds sources <source-path-resolution>`.
+   Register your target instances from your own entry point, as described in
+   :ref:`step 4 <extenders_step_use>`.
 
 What you will write
 ===================

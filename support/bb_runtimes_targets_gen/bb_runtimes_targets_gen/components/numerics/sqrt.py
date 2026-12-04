@@ -4,6 +4,7 @@
 
 """Square-root implementation variants (soft/hard, SP/DP)."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -19,17 +20,11 @@ class MathSoftSP(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnat_sources(
-                    "s-lisisq__ada.adb",
-                )
+                self.add_gnat_source("s-lisisq__ada.adb", adacore_subdir=Path("hie"))
             case "freertos":
-                self.add_gnat_sources(
-                    "s-lisisq__ada.adb",
-                )
+                self.add_gnat_source("s-lisisq__ada.adb", adacore_subdir=Path("hie"))
             case "pikeos":
-                self.add_gnat_sources(
-                    "s-lisisq__ada.adb",
-                )
+                self.add_gnat_source("s-lisisq__ada.adb", adacore_subdir=Path("hie"))
 
 
 class MathSoftDP(SourcesAndFlagsComponent):
@@ -38,17 +33,11 @@ class MathSoftDP(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnat_sources(
-                    "s-lidosq__ada.adb",
-                )
+                self.add_gnat_source("s-lidosq__ada.adb", adacore_subdir=Path("hie"))
             case "freertos":
-                self.add_gnat_sources(
-                    "s-lidosq__ada.adb",
-                )
+                self.add_gnat_source("s-lidosq__ada.adb", adacore_subdir=Path("hie"))
             case "pikeos":
-                self.add_gnat_sources(
-                    "s-lidosq__ada.adb",
-                )
+                self.add_gnat_source("s-lidosq__ada.adb", adacore_subdir=Path("hie"))
 
 
 class MathHardSP(SourcesAndFlagsComponent):
@@ -57,17 +46,11 @@ class MathHardSP(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnat_sources(
-                    "s-lisisq__fpu.adb",
-                )
+                self.add_gnat_source("s-lisisq__fpu.adb", adacore_subdir=Path("hie"))
             case "freertos":
-                self.add_gnat_sources(
-                    "s-lisisq__fpu.adb",
-                )
+                self.add_gnat_source("s-lisisq__fpu.adb", adacore_subdir=Path("hie"))
             case "pikeos":
-                self.add_gnat_sources(
-                    "s-lisisq__fpu.adb",
-                )
+                self.add_gnat_source("s-lisisq__fpu.adb", adacore_subdir=Path("hie"))
 
 
 class MathHardDP(SourcesAndFlagsComponent):
@@ -76,14 +59,8 @@ class MathHardDP(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnat_sources(
-                    "s-lidosq__fpu.adb",
-                )
+                self.add_gnat_source("s-lidosq__fpu.adb", adacore_subdir=Path("hie"))
             case "freertos":
-                self.add_gnat_sources(
-                    "s-lidosq__fpu.adb",
-                )
+                self.add_gnat_source("s-lidosq__fpu.adb", adacore_subdir=Path("hie"))
             case "pikeos":
-                self.add_gnat_sources(
-                    "s-lidosq__fpu.adb",
-                )
+                self.add_gnat_source("s-lidosq__fpu.adb", adacore_subdir=Path("hie"))

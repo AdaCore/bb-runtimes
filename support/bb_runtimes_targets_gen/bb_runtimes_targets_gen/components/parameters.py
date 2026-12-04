@@ -4,6 +4,7 @@
 
 """System.Parameters variants (memory profile sizing)."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -21,7 +22,8 @@ class ParametersSmall(SourcesAndFlagsComponent):
             case "bb":
                 self.add_gnat_sources(
                     "s-parame__small.ads",
-                    "hie/s-parame.adb",
+                    "s-parame.adb",
+                    adacore_subdir=Path("hie"),
                 )
 
 
@@ -33,7 +35,8 @@ class ParametersLarge(SourcesAndFlagsComponent):
             case "bb":
                 self.add_gnat_sources(
                     "s-parame__large.ads",
-                    "hie/s-parame.adb",
+                    "s-parame.adb",
+                    adacore_subdir=Path("hie"),
                 )
 
 
@@ -45,7 +48,8 @@ class ParametersHuge(SourcesAndFlagsComponent):
             case "bb":
                 self.add_gnat_sources(
                     "s-parame__huge.ads",
-                    "hie/s-parame.adb",
+                    "s-parame.adb",
+                    adacore_subdir=Path("hie"),
                 )
 
 
@@ -55,20 +59,20 @@ class ParametersLightSmall(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnat_sources(
-                    "s-parame__zfp_small.ads",
+                self.add_gnat_source(
+                    "s-parame__zfp_small.ads", adacore_subdir=Path("hie")
                 )
             case "freertos":
-                self.add_gnat_sources(
-                    "s-parame__zfp_small.ads",
+                self.add_gnat_source(
+                    "s-parame__zfp_small.ads", adacore_subdir=Path("hie")
                 )
             case "linux":
-                self.add_gnat_sources(
-                    "s-parame__zfp_small.ads",
+                self.add_gnat_source(
+                    "s-parame__zfp_small.ads", adacore_subdir=Path("hie")
                 )
             case "lynx":
-                self.add_gnat_sources(
-                    "s-parame__zfp_small.ads",
+                self.add_gnat_source(
+                    "s-parame__zfp_small.ads", adacore_subdir=Path("hie")
                 )
 
 
@@ -78,21 +82,13 @@ class ParametersLightLarge(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnat_sources(
-                    "s-parame__zfp.ads",
-                )
+                self.add_gnat_source("s-parame__zfp.ads", adacore_subdir=Path("hie"))
             case "freertos":
-                self.add_gnat_sources(
-                    "s-parame__zfp.ads",
-                )
+                self.add_gnat_source("s-parame__zfp.ads", adacore_subdir=Path("hie"))
             case "linux":
-                self.add_gnat_sources(
-                    "s-parame__zfp.ads",
-                )
+                self.add_gnat_source("s-parame__zfp.ads", adacore_subdir=Path("hie"))
             case "lynx":
-                self.add_gnat_sources(
-                    "s-parame__zfp.ads",
-                )
+                self.add_gnat_source("s-parame__zfp.ads", adacore_subdir=Path("hie"))
 
 
 class ParametersLightHuge(SourcesAndFlagsComponent):
@@ -101,18 +97,18 @@ class ParametersLightHuge(SourcesAndFlagsComponent):
         platform = target.platform
         match platform:
             case "bb":
-                self.add_gnat_sources(
-                    "s-parame__zfp_huge.ads",
+                self.add_gnat_source(
+                    "s-parame__zfp_huge.ads", adacore_subdir=Path("hie")
                 )
             case "freertos":
-                self.add_gnat_sources(
-                    "s-parame__zfp_huge.ads",
+                self.add_gnat_source(
+                    "s-parame__zfp_huge.ads", adacore_subdir=Path("hie")
                 )
             case "linux":
-                self.add_gnat_sources(
-                    "s-parame__zfp_huge.ads",
+                self.add_gnat_source(
+                    "s-parame__zfp_huge.ads", adacore_subdir=Path("hie")
                 )
             case "lynx":
-                self.add_gnat_sources(
-                    "s-parame__zfp_huge.ads",
+                self.add_gnat_source(
+                    "s-parame__zfp_huge.ads", adacore_subdir=Path("hie")
                 )

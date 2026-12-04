@@ -4,6 +4,7 @@
 
 """'Image support for character types."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -19,6 +20,7 @@ class ImageChar(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-imgcha.adb",
             "s-imgcha.ads",
+            adacore_subdir=Path("libgnat"),
         )
 
 
@@ -28,4 +30,5 @@ class ImageWideChar(SourcesAndFlagsComponent):
         self.add_gnat_sources(
             "s-imgwch.ads",
             "s-imgwch.adb",
+            adacore_subdir=Path("libgnat"),
         )

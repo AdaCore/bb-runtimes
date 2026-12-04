@@ -4,6 +4,7 @@
 
 """Certifiable Ada implementation of libgcc intrinsics."""
 
+from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure import (
@@ -22,6 +23,7 @@ class Libgcc(SourcesAndFlagsComponent):
             "s-gcc-di.adb",
             "s-gcdidi.ads",
             "s-gcdidi.adb",
+            adacore_subdir=Path("hie"),
         )
 
 
@@ -33,6 +35,7 @@ class LibgccArm(SourcesAndFlagsComponent):
             "s-gcdifl__arm.adb",
             "s-gcdish__arm.ads",
             "s-gcdish.adb",
+            adacore_subdir=Path("hie"),
         )
 
 
@@ -44,4 +47,5 @@ class LibgccOtherArchs(SourcesAndFlagsComponent):
             "s-gcdifl.adb",
             "s-gcdish.ads",
             "s-gcdish.adb",
+            adacore_subdir=Path("hie"),
         )

@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import override
 
 from rts_prebuilder.abstract_infrastructure.common.source_file import (
+    TEMPLATE_EXT,
     SourceFile,
     TemplateFile,
 )
@@ -68,7 +69,7 @@ class FilePair:
         self._dest_path = dest_subdir / source_file.dest_path
 
         resolver = get_resolver()
-        self._resolved_src_path = resolver.resolve(source_file.unresolved_src_path)
+        self._resolved_src_path = resolver.resolve(source_file)
 
     @override
     def __str__(self) -> str:
@@ -168,11 +169,19 @@ class TemplateFilePair(FilePair):
 
     def __init__(self, source_file: TemplateFile, values: dict[str, str]) -> None:
         super().__init__(source_file)
-        self._template = Template(self._resolved_src_path)
+        self._template = (
+            Template(self._resolved_src_path)
+            if self._resolved_src_path.suffix == TEMPLATE_EXT
+            else None
+        )
         self._values = values
 
     @override
     def install(self, install_dir: Path, link: bool) -> None:
+        if self._template is None:
+            super().install(install_dir, link)
+            return
+
         # Write rendered content even when linking is requested, because linking the
         # template input would leave placeholders in the installed file.
         _single_file_installer(
