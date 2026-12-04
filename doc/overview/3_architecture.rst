@@ -196,7 +196,7 @@ its own entries:
    flowchart TB
       SFC["<b>SourcesAndFlagsComponent</b><br/>contribute()<br/>add_dependency()<br/>add_gnat_sources()<br/>add_runtime_switches()<br/>get_sources()"]
       AT["<b>AbstractTarget</b><br/>name<br/>profiles"]
-      T["<b>Target</b><br/>build_script<br/>link_spec_file()"]
+      T["<b>Target</b><br/>build_script_template<br/>link_spec_file()"]
       A6["<b>ArmV6MTarget</b><br/>s-bbarat.ads<br/>s-bbarat.adb"]
       A7["<b>ArmV7MTarget</b><br/>has_single_precision_fpu<br/>profiles"]
       S["<b>Stm32</b><br/>s-bbmcpa.ads<br/>svd/i-stm32-rcc.ads<br/>switch -mcpu=cortex-m4"]
@@ -457,8 +457,9 @@ for each.
    already-resolved values the next step needs. This is the seam that keeps
    policy and mechanism apart.
 
-#. ``RuntimeWriter``, the mechanism. Output only: it turns the spec's source
-   list into file pairs and writes them alongside the generated build files
+#. ``RuntimeWriter``, the mechanism. It resolves ``SourceFile`` and
+   ``TemplateFile`` declarations into ``FilePair`` and ``TemplateFilePair``
+   objects. These install sources alongside the generated build files
    (``.gpr`` projects, ``runtime.xml``, path files, scaffolding). It needs no
    target and makes no profile decision.
 
@@ -506,7 +507,7 @@ With no interface registered, the engine raises (see
             subgraph Extenders["For infrastructure extenders"]
                direction TB
                BaseClasses["Base classes<br/>AbstractTarget<br/>SourcesAndFlagsComponent"]
-               DataClasses["Data classes<br/>SourceFile · Loader · Profile"]
+               DataClasses["Data classes<br/>SourceFile · TemplateFile · Loader · Profile"]
                BaseClasses -->|composed of| DataClasses
             end
             subgraph Builders["For infrastructure builders"]
