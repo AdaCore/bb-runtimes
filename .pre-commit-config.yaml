@@ -2,6 +2,8 @@
 # Copyright (C) 2025-2026, AdaCore
 #
 
+# GitLab and GitHub Actions use these revisions. If a mirror URL changes,
+# update the substitution in .github/workflows/main.yml.
 repos:
   - repo: git@ssh.gitlab.adacore-it.com:it/black.git
     rev: 25.1.0
@@ -24,7 +26,6 @@ repos:
           #   AdaCore package registry yet
           # - flake8-docstrings # TODO Fix then enable
           # - flake8-print # TODO Fix then enable
-        name: flake8-7.1.1
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.18.2
     hooks:
