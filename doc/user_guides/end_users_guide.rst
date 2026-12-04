@@ -24,7 +24,7 @@ Prerequisites
   directory. For a given relative path, the default resolver uses the first
   matching directory. See :doc:`../api/concrete_infrastructure_builders/path_resolution`.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
    ``bb_runtimes_targets_gen`` supplies the Zynq-7000 target. This example uses
@@ -36,7 +36,8 @@ Prerequisites
       python -m bb_runtimes_targets_gen.targets zynq7000 \
           --profiles light \
           --source-search-path "$PWD/src" \
-          --source-search-path ~/toolchains/arm-elf/arm-eabi/lib/gnat/light-zynq7000
+          --source-search-path ~/toolchains/arm-elf/arm-eabi/lib/gnat/light-zynq7000 \
+          --output-dir generated
 
    Replace the toolchain path with the ``light-zynq7000`` directory in your ARM ELF
    installation. Repeat ``--source-search-path`` for additional directories.
@@ -50,7 +51,7 @@ An infrastructure normally wraps it in an entry point of its own, and that
 wrapper is what you run. Run it with ``--help`` for the flags, and with
 ``--list-targets`` for the targets it registers.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
    Every architecture module is runnable, and so is the ``targets`` package that
@@ -71,15 +72,11 @@ What you get
 One directory per generated profile, under the output directory. The default name
 is ``<profile>-<target>``, which a target may override.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
-   The ZynqMP board offers three profiles, so the run above writes three
-   directories::
-
-      light-zynqmp/
-      light-tasking-zynqmp/
-      embedded-zynqmp/
+   The Zynq-7000 command above generates one runtime in
+   ``generated/light-zynq7000/``.
 
    The OS targets override the naming instead. Linux, QNX, LynxOS, Deos, PikeOS,
    VxWorks 7 cert and Windows runtimes install under the legacy
@@ -109,7 +106,7 @@ Compiling the tree is a separate step, outside ``rts_prebuilder``. How you invok
 it is the infrastructure's decision. You can edit the tree first and rebuild as
 often as you like without going back through the prebuilder.
 
-.. admonition:: Specificity of ``bb_runtimes_targets_gen``
+.. admonition:: In ``bb_runtimes_targets_gen``
    :class: bb-runtimes-specific
 
    Each generated runtime ships a ``build.py``. Run it with the right compiler on
@@ -119,7 +116,7 @@ often as you like without going back through the prebuilder.
    ``-XBUILD=Debug`` builds with debug information, ``-XBUILD=Assert`` with
    assertions::
 
-      python embedded-zynqmp/build.py --build-flags=-XBUILD=Debug
+      python generated/light-zynq7000/build.py --build-flags=-XBUILD=Debug
 
 Driving it from your own script
 ===============================

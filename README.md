@@ -2,8 +2,8 @@
 
 ## What does this repository generate?
 
-This repository generates source trees programmatically for AdaCore's restricted
-Ada runtimes on bareboard and OS targets.
+This repository generates source trees for AdaCore's lightweight Ada runtimes
+on bareboard and OS targets.
 
 The `bb` in the name reflects the repository's bareboard origins. Its scope now
 includes OS targets.
@@ -14,9 +14,8 @@ includes OS targets.
 
 ## User guide
 
-If you want to regenerate a restricted runtime source tree for target
-already defined in `./support/bb_runtimes_targets_gen/`. Then follow these
-steps:
+These steps regenerate a lightweight runtime source tree for a target defined in
+`./support/bb_runtimes_targets_gen/`.
 
 Use Python 3.12 or later. From the repository root, install both packages in a
 virtual environment:
@@ -53,15 +52,19 @@ the [user guide](https://bb-runtimes.readthedocs.io/en/latest/user_guides/end_us
 
 ## Developer guide
 
+Start with the [manual’s introduction](https://bb-runtimes.readthedocs.io/en/latest/overview/1_functional.html).
+
 The developer guides address two questions:
 
 * [How do I extend target definitions for my board, CPU, or platform?](https://bb-runtimes.readthedocs.io/en/latest/user_guides/extending_with_your_own_target.html)
   You will also need the [Target API reference](https://bb-runtimes.readthedocs.io/en/latest/api/concrete_infrastructure_extenders/target_definition.html)
   as you implement your target.
+  If your concrete infrastructure is `bb_runtimes_targets_gen`, use the
+  [extender template](https://github.com/zakaria1193-adacore/bb-runtimes-extender-template)
+  as a starting point.
+
+  **Note:** In the future, the template repository might move to the [AdaCore organization](https://github.com/AdaCore).
 * [How do I set up my own runtime generator from scratch?](https://bb-runtimes.readthedocs.io/en/latest/user_guides/concrete_infrastructure_builders.html)
   Advanced usage only. Before proceeding, reconsider whether extending an
   existing target definition meets your needs.
-
-For an overview of the project, start with the
-[introduction](https://bb-runtimes.readthedocs.io/en/latest/overview/1_functional.html).
 

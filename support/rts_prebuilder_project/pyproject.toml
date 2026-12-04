@@ -5,7 +5,7 @@
 [project]
 name = "rts_prebuilder"
 version = "0.1.0"
-description = "Library for restricted runtime system pre-building and configuration"
+description = "Library for prebuilding and configuring lightweight runtimes"
 authors = [
     {name = "AdaCore", email = "info@adacore.com"}
 ]

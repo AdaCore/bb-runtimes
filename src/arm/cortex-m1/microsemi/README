@@ -15,30 +15,47 @@ Required IP
 Runtimes Supported
 ------------------
 
-* ZFP
-* Ravenscar-SFP
+* Light
+* Light-Tasking
 * Embedded
 
 
 Using the BSP
 -------------
 
-To install the Microsemi CoreCortexM1 runtimes first ensure that the GNAT Pro
-arm-elf compiler is on your path. The Ravenscar-SFP runtime can then be
-installed through the following commands:
+Install the Python packages as described in the repository README. Put the
+GNAT Pro ARM ELF compiler and gprbuild on your PATH.
 
-$ cd BSPs
-$ gprbuild -j0 -P ravenscar_sfp_microsemi_m1.gpr
-$ gprinstall -p -P ravenscar_sfp_microsemi_m1.gpr
+Register MicrosemiM1 explicitly to generate this target. Run the following
+command from the repository root. Adjust the GNAT and GCC source paths to
+match your checkouts.
 
-The other runtimes can be installed by specifying the corresponding project
-file within the BSPs directory. The runtime can then be used by your
-application by:
+python - microsemi-m1 --profiles light-tasking \
+    --source-search-path "$PWD/src" \
+    --gnat-dir ../gnat --gcc-dir ../gcc --output-dir generated <<'PY'
+from bb_runtimes_targets_gen.concrete_infrastructure.engine_interface import (
+    engine_interface,
+)
+from bb_runtimes_targets_gen.targets.arm.cortexm import MicrosemiM1
+from rts_prebuilder.engine import RuntimePrebuilderCLI
 
-* selecting the runtime in GPS through the project properties dialog;
-* adding the ``for Runtime ("ada") use "ravenscar-sfp-microsemi-m1";``
-  attribute to your project file; or
-* passing the ``--RTS=ravenscar-sfp-microsemi-m1`` switch to gprbuild.
+engine_interface.self_register()
+RuntimePrebuilderCLI.register_targets(MicrosemiM1()).run()
+PY
+
+Build the generated Light-Tasking runtime.
+
+    python generated/light-tasking-microsemi-m1/build.py
+
+Pass the absolute runtime path to gprbuild when you build your application.
+Run this example from the repository root and replace app.gpr with your
+application project file.
+
+    gprbuild --target=arm-eabi \
+        --RTS="$PWD/generated/light-tasking-microsemi-m1" -P app.gpr
+
+To generate another profile, replace light-tasking with light or embedded in
+the generation command. Use that profile name in the runtime directory path.
 
 
 Resources Used
@@ -49,11 +66,9 @@ time, i.e., delay statements and package Ada.Real_Time. The SysTick interrupt
 handler runs at highest priority. Additionally, the PendSV and SVCall
 interrupts are reserved for runtime use.
 
-Ada.Text_IO on the the Microsemi CoreCortexM1 runtimes is configured to
-utilise the Microsemi CoreUARTapb IP at an address of 16#4200_0000#. The
-CoreUARTapb memory address can be changed by updating the CoreUARTapb_Base
-constant in BSPs/cortex-m/microsemi-m1/src/crt0/i-microsemi.ads prior to
-building the runtime.
+Ada.Text_IO uses the Microsemi CoreUARTapb IP at address 16#4200_0000#.
+To change its address, edit UART_Base_Address in gnat/s-bbbopa.ads
+in the generated runtime before you build it.
 
 
 Memory Layout
@@ -65,10 +80,9 @@ The Microsemi CoreCortexM1 is configured for the following memory space:
   ITCM -      ORIGIN: 0x10000000, SIZE: 64KB
   DTCM -      ORIGIN: 0x20000000, SIZE: 64KB
 
-The size of each region can be modified by updating
-BSPs/cortex-m/microsemi-m1/link/memory-map.ld. For example, if you are using
-the CoreCortexM1 v3.0 you may wish to increase the ITCM and DTCM sizes to
-128KB to account for the RAM available on this core.
+To change the size of a memory region, edit ld/memory-map.ld in the generated
+runtime. For CoreCortexM1 v3.0, you can increase the ITCM and DTCM sizes to
+128 KB to match the available RAM.
 
 Two loader options are provided: TCM (default) and RAM. The RAM loader stores
 and runs the program out of SRAM at the memory address 0x0. The TCM loader on
@@ -82,10 +96,9 @@ by providing the -XLOADER switch to GPRbuild.
 System Clock
 ------------
 
-The Microsemi CoreCortexM1 runtime is configured for a 50MHz clock. If your
-CoreCortexM1 is provided with a different clock rate, update the
-Clock_Frequency constant in BSPs/cortex-m/microsemi-m1/src/crt0/s-bbbopa.ads
-before building either Ravenscar runtime.
+The Microsemi CoreCortexM1 runtime uses a 50 MHz clock. If your board uses
+a different clock rate, edit System_Clock in gnat/s-bbbopa.ads in the
+generated runtime before you build it.
 
 
 Interrupts
@@ -102,8 +115,7 @@ Serial Port
 The Microsemi CoreCortexM1 runtime libraries provide a minimal version of
 package Ada.Text_IO supporting character and string-based input and output
 routines through the CoreUARTapb IP core. The device is configured for
-115200 baudrate, 8-bit data, 1 stop bit and no parity. The System.Text_IO
-package (BSPs/cortex-m/microsemi-m1/src/crt0/s-textio.adb) may be modified
-if a different configuration is desired.
+115200 baud, eight data bits, one stop bit, and no parity. To change these
+settings, edit gnat/s-textio.adb in the generated runtime.
 
 If Ada.Text_IO is not used the user is free to use the CoreUARTapb device.
