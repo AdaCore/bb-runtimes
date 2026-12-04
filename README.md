@@ -2,8 +2,8 @@
 
 ## What does this repository generate?
 
-This repository generates source trees programmatically for AdaCore's restricted
-Ada runtimes on bareboard and OS targets.
+This repository generates source trees for AdaCore's lightweight Ada runtimes
+on bareboard and OS targets.
 
 The `bb` in the name reflects the repository's bareboard origins. Its scope now
 includes OS targets.
@@ -14,9 +14,8 @@ includes OS targets.
 
 ## User guide
 
-If you want to regenerate a restricted runtime source tree for target
-already defined in `./support/bb_runtimes_targets_gen/`. Then follow these
-steps:
+These steps regenerate a lightweight runtime source tree for a target defined in
+`./support/bb_runtimes_targets_gen/`.
 
 Use Python 3.12 or later. From the repository root, install both packages in a
 virtual environment:

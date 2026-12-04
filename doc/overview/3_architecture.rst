@@ -5,7 +5,7 @@ Architecture
 ============
 
 This documentation explains how the bb-runtimes repository generates
-restricted Ada runtimes. The repository has three parts:
+lightweight Ada runtimes. The repository has three parts:
 
 * ``support/rts_prebuilder_project/`` contains ``rts_prebuilder``, the generation
   engine and the contracts for targets, components and profiles.

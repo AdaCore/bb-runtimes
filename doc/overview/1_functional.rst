@@ -4,7 +4,7 @@
 Functional
 ===========
 
-The bb-runtimes repository generates restricted Ada runtime system (RTS)
+The bb-runtimes repository generates lightweight Ada runtime system (RTS)
 source trees for bareboard and OS targets. This documentation covers its two
 Python packages and how they work together. ``rts_prebuilder`` provides the
 generation engine. ``bb_runtimes_targets_gen`` supplies AdaCore's target
@@ -71,7 +71,7 @@ Infrastructure
 Prebuilding, and then building
 ==============================
 
-Generating and compiling a restricted Ada runtime takes two separate steps.
+Generating and compiling a lightweight Ada runtime takes two separate steps.
 
 Prebuilding (``rts_prebuilder``)
    Takes a target description and generates target-specific runtime directories

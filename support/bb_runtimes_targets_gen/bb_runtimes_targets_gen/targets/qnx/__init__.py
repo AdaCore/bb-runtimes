@@ -73,7 +73,7 @@ class Aarch64QNX(QNX):
 
     @override
     def contribute(self, target: AbstractTarget, profile: Profile) -> None:
-        # The traceback implementation in our restricted runtimes for this
+        # The traceback implementation in our lightweight runtimes for this
         # platform relies on all frames having a frame pointer, so make sure
         # it is always there. See V217-008 for more info.
         self.add_runtime_switches(
