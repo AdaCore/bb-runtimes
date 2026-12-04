@@ -3,7 +3,7 @@
 #
 
 repos:
-  - repo: https://github.com/ambv/black
+  - repo: git@ssh.gitlab.adacore-it.com:it/black.git
     rev: 25.1.0
     hooks:
     - id: black
