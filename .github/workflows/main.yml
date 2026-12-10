@@ -1,42 +1,38 @@
-name: Build
-on: [pull_request, push]
+name: Checks
+on: pull_request
+
+permissions:
+  contents: read
 
 jobs:
-  linux-build:
-    name: Build and test on Linux
+  pre-commit:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v1
-    - name: Install Python 3.x (required for the testsuite)
-      uses: actions/setup-python@v2
-      with:
-        python-version: '3.x'
-    - run: pip3 install pycodestyle
-    - name: Python stylecheck
-      run: pycodestyle . --exclude=examples
-    - uses: ada-actions/toolchain@ce2021
-      with:
-        distrib: community
-    - uses: ada-actions/toolchain@ce2021
-      with:
-        distrib: community
-        target: arm-elf
-    - run: python3 $PWD/install.py --arch=arm-eabi
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pre-commit
+      - name: Run hooks on all tracked files
+        run: python -m pre_commit run --all-files --show-diff-on-failure
 
-  win-build:
-    name: Build and test on Windows
-    runs-on: windows-latest
+  tox:
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v1
-    - uses: ada-actions/toolchain@ce2021
-      with:
-        distrib: community
-    - uses: ada-actions/toolchain@ce2021
-      with:
-        distrib: community
-        target: arm-elf
-    - name: Install Python 3.x (required for the testsuite)
-      uses: actions/setup-python@v2
-      with:
-        python-version: '3.x'
-    - run: python $PWD/install.py --arch=arm-eabi
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install tox
+      - run: python -m tox --colored yes -e py3
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: tox-reports
+          path: |
+            pytest-report.xml
+            coverage.xml
