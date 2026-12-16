@@ -176,6 +176,8 @@ sources = {
             "libgnat/a-unccon.ads",
             "libgnat/a-uncdea.ads",
             "libgnat/gnat.ads",
+            "libgnat/g-bytswa.ads",
+            "libgnat/g-bytswa.adb",
             "libgnat/g-debuti.ads",
             "libgnat/g-debuti.adb",
             "libgnat/g-sestin.ads",
