@@ -4,6 +4,8 @@ all: svd
 
 svd:
 	rm -rf */svd */svdtmp
+	$(SVD2ADA_DIR)/svd2ada $(SVD2ADA_DIR)/CMSIS-SVD/ST/STM32F303.svd \
+	  -o stm32f303/svdtmp -p Interfaces.STM32
 	$(SVD2ADA_DIR)/svd2ada $(SVD2ADA_DIR)/CMSIS-SVD/ST/STM32F40x.svd \
 	  -o stm32f40x/svdtmp -p Interfaces.STM32
 	$(SVD2ADA_DIR)/svd2ada $(SVD2ADA_DIR)/CMSIS-SVD/ST/STM32F401.svd \
