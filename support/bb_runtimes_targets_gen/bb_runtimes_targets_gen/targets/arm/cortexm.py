@@ -973,6 +973,11 @@ class Stm32CommonArchSupport(SourcesAndFlagsComponent):
 
 
 stm32_board_configuration = {
+    "stm32f303disco": {
+        "STM32_Main_Clock_Frequency": "72_000_000",
+        "STM32_HSE_Clock_Frequency": "8_000_000",
+        "STM32_FLASH_Latency": "5",
+    },
     "stm32f4": {
         "STM32_Main_Clock_Frequency": "168_000_000",
         "STM32_HSE_Clock_Frequency": "8_000_000",
@@ -1049,7 +1054,9 @@ class Stm32(ArmV7MTarget):
 
     @property
     def cortex(self) -> str:
-        if self.mcu.startswith("stm32f4"):
+        if self.mcu.startswith("stm32f3"):
+            return "cortex-m4"
+        elif self.mcu.startswith("stm32f4"):
             return "cortex-m4"
         elif self.mcu.startswith("stm32f7"):
             return "cortex-m7"
@@ -1067,7 +1074,9 @@ class Stm32(ArmV7MTarget):
 
     def __init__(self, board: str) -> None:
         self.board = board
-        if self.board in ["stm32f4", "feather_stm32f405"]:
+        if self.board in ["stm32f303disco"]:
+            self.mcu = "stm32f303"
+        elif self.board in ["stm32f4", "feather_stm32f405"]:
             self.mcu = "stm32f40x"
         elif self.board in ["nucleo_f401re"]:
             self.mcu = "stm32f401"
@@ -1084,7 +1093,8 @@ class Stm32(ArmV7MTarget):
 
         super().__init__()
 
-        self.add_dependency(Stm32CommonArchSupport())
+        if self.mcu not in ["stm32f303"]:
+            self.add_dependency(Stm32CommonArchSupport())
 
         # Add board template configuration
         for key, value in stm32_board_configuration[self.board].items():
@@ -1120,7 +1130,11 @@ class Stm32(ArmV7MTarget):
 
         self.add_gnat_source("arm/stm32/s-bbbopa.ads.tmpl")
 
-        if self.mcu in ["stm32f40x"]:
+        if self.mcu in ["stm32f303"]:
+            self.add_gnat_source("arm/stm32/stm32f303/s-stm32.adb")
+            # TODO: add other sources like pll driver
+
+        elif self.mcu in ["stm32f40x"]:
             self.add_gnat_source("arm/stm32/stm32f40x/s-stm32.adb")
 
         elif self.mcu in ["stm32f401"]:
@@ -1132,11 +1146,12 @@ class Stm32(ArmV7MTarget):
         elif self.mcu in ["stm32f7x", "stm32f7x9"]:
             self.add_gnat_source("arm/stm32/stm32f7x/s-stm32.adb")
 
-        # tasking support
-        self.add_gnarl_sources(
-            f"arm/stm32/{self.mcu}/svd/handler.S",
-            f"arm/stm32/{self.mcu}/svd/a-intnam.ads",
-        )
+        # tasking support (currently disabled for f3)
+        if self.mcu not in ["stm32f303"]:
+            self.add_gnarl_sources(
+                f"arm/stm32/{self.mcu}/svd/handler.S",
+                f"arm/stm32/{self.mcu}/svd/a-intnam.ads",
+            )
 
         memory_map = Path(f"arm/stm32/{self.mcu}/memory-map.ld")
         self.add_loaders(
