@@ -963,12 +963,12 @@ class Stm32CommonArchSupport(SourcesAndFlagsComponent):
 
         self.add_gnat_sources(
             "shared/s-bbpara__stm32f4.ads",
-            "arm/stm32/s-stm32.ads",
             "arm/stm32/start-rom.S",
             "arm/stm32/start-ram.S",
             "arm/stm32/start-common.S",
-            "arm/stm32/setup_pll.adb",
-            "arm/stm32/setup_pll.ads",
+            #"arm/stm32/s-stm32.ads",
+            #"arm/stm32/setup_pll.adb",
+            #"arm/stm32/setup_pll.ads",
         )
 
 
@@ -1093,8 +1093,7 @@ class Stm32(ArmV7MTarget):
 
         super().__init__()
 
-        if self.mcu not in ["stm32f303"]:
-            self.add_dependency(Stm32CommonArchSupport())
+        self.add_dependency(Stm32CommonArchSupport())
 
         # Add board template configuration
         for key, value in stm32_board_configuration[self.board].items():
@@ -1131,10 +1130,24 @@ class Stm32(ArmV7MTarget):
         self.add_gnat_source("arm/stm32/s-bbbopa.ads.tmpl")
 
         if self.mcu in ["stm32f303"]:
-            self.add_gnat_source("arm/stm32/stm32f303/s-stm32.adb")
-            # TODO: add other sources like pll driver
+            self.add_gnat_sources(
+                "arm/stm32/stm32f303/s-stm32.adb",
+                "arm/stm32/stm32f303/setup_pll.adb",
+                "arm/stm32/stm32f303/setup_pll.ads",
+                "arm/stm32/stm32f303/s-stm32.ads",
+                #"arm/stm32/stm32f303/start-rom.S",
+                #"arm/stm32/stm32f303/start-ram.S"
+                )
+        
+        else:
+            self.add_gnat_sources(
+                "arm/stm32/s-stm32.ads",
+                "arm/stm32/setup_pll.adb",
+                "arm/stm32/setup_pll.ads",
+            )
 
-        elif self.mcu in ["stm32f40x"]:
+
+        if self.mcu in ["stm32f40x"]:
             self.add_gnat_source("arm/stm32/stm32f40x/s-stm32.adb")
 
         elif self.mcu in ["stm32f401"]:
@@ -1146,12 +1159,10 @@ class Stm32(ArmV7MTarget):
         elif self.mcu in ["stm32f7x", "stm32f7x9"]:
             self.add_gnat_source("arm/stm32/stm32f7x/s-stm32.adb")
 
-        # tasking support (currently disabled for f3)
-        if self.mcu not in ["stm32f303"]:
-            self.add_gnarl_sources(
-                f"arm/stm32/{self.mcu}/svd/handler.S",
-                f"arm/stm32/{self.mcu}/svd/a-intnam.ads",
-            )
+        self.add_gnarl_sources(
+            f"arm/stm32/{self.mcu}/svd/handler.S",
+            f"arm/stm32/{self.mcu}/svd/a-intnam.ads",
+        )
 
         memory_map = Path(f"arm/stm32/{self.mcu}/memory-map.ld")
         self.add_loaders(

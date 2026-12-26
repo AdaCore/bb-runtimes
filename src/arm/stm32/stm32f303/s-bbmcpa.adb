@@ -32,9 +32,10 @@
 --                                                                          --
 ------------------------------------------------------------------------------
 
-with Interfaces.STM32.PWR; use Interfaces.STM32.PWR;
+--  with Interfaces.STM32.PWR; use Interfaces.STM32.PWR;
 
 package body System.BB.MCU_Parameters is
+   --  use type Interfaces.STM32.Bit;
 
    --------------------
    -- PWR_Initialize --

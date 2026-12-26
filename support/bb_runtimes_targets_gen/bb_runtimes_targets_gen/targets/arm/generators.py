@@ -67,7 +67,7 @@ class Stm32Generator(AbstractTargetGenerator):
     @property
     @override
     def cli_name_pattern(self) -> str:
-        return "{stm32f4,stm32f4*disco,stm32f769disco,nucleo_f401re,feather_stm32f405,openmv2}"
+        return "{stm32f303disco,stm32f4,stm32f4*disco,stm32f769disco,nucleo_f401re,feather_stm32f405,openmv2}"
 
     @override
     def generate_variants(self) -> Iterator[str]:

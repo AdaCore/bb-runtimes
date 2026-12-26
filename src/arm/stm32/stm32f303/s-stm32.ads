@@ -2,7 +2,7 @@
 --                                                                          --
 --                         GNAT RUN-TIME COMPONENTS                         --
 --                                                                          --
---          Copyright (C) 2012-2020, Free Software Foundation, Inc.         --
+--          Copyright (C) 2012-2026, Free Software Foundation, Inc.         --
 --                                                                          --
 -- GNAT is free software;  you can  redistribute it  and/or modify it under --
 -- terms of the  GNU General Public License as published  by the Free Soft- --
@@ -27,6 +27,8 @@
 
 --  This file provides register definitions for the STM32Fx (ARM Cortex M4/7)
 --  microcontrollers from ST Microelectronics.
+
+--  TODO: I have to port this file. But for now I hope that it will just work
 
 with Interfaces.STM32;
 
@@ -189,9 +191,12 @@ package System.STM32 is
                                  Address => System'To_Address (16#E004_2000#);
    --  Only 32-bits access supported (read-only)
 
-   DEV_ID_STM32F40xxx : constant := 16#413#; --  STM32F40xxx/41xxx
-   DEV_ID_STM32F42xxx : constant := 16#419#; --  STM32F42xxx/43xxx
-   DEV_ID_STM32F46xxx : constant := 16#434#; --  STM32F469xx/479xx
-   DEV_ID_STM32F74xxx : constant := 16#449#; --  STM32F74xxx/75xxx
+   --  It's a lot but well defined per 33.6.1
+   DEV_ID_STM32F303x6 : constant := 16#438#;
+   DEV_ID_STM32F303x8 : constant := 16#438#;
+   DEV_ID_STM32F303xB : constant := 16#422#;
+   DEV_ID_STM32F303xC : constant := 16#422#;
+   DEV_ID_STM32F303xD : constant := 16#446#;
+   DEV_ID_STM32F303xE : constant := 16#446#;
 
 end System.STM32;

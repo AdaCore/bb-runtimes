@@ -2,7 +2,7 @@
 --                                                                          --
 --                         GNAT RUN-TIME COMPONENTS                         --
 --                                                                          --
---          Copyright (C) 2012-2020, Free Software Foundation, Inc.         --
+--          Copyright (C) 2012-2026, Free Software Foundation, Inc.         --
 --                                                                          --
 -- GNAT is free software;  you can  redistribute it  and/or modify it under --
 -- terms of the  GNU General Public License as published  by the Free Soft- --
@@ -66,18 +66,18 @@ package body System.STM32 is
          when SYSCLK_SRC_HSE =>
             Result.SYSCLK := Param.HSE_Clock;
 
-
-         --  for now we disable PLL as a source untill I have learned what the fuck PLL even stands for
+         --  for now we disable PLL as a source untill I have learned what
+         --  the fuck PLL even stands for
          --  (I only know basic timers and watchdogs)
 
          --  --  PLL as source
 
          --  when SYSCLK_SRC_PLL =>
          --     declare
-         --        Pllm   : constant UInt32 := UInt32 (RCC_Periph.PLLCFGR.PLLM);
-         --        Plln   : constant UInt32 := UInt32 (RCC_Periph.PLLCFGR.PLLN);
-         --        Pllp   : constant UInt32 := UInt32 (RCC_Periph.PLLCFGR.PLLP);
-         --        Pllvco : UInt32;
+         --       Pllm   : constant UInt32 := UInt32 (RCC_Periph.PLLCFGR.PLLM);
+         --       Plln   : constant UInt32 := UInt32 (RCC_Periph.PLLCFGR.PLLN);
+         --       Pllp   : constant UInt32 := UInt32 (RCC_Periph.PLLCFGR.PLLP);
+         --       Pllvco : UInt32;
 
          --     begin
          --        case PLL_Source'Val (RCC_Periph.PLLCFGR.PLLSRC) is
