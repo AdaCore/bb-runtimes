@@ -40,7 +40,7 @@ package System.BB.MCU_Parameters is
    pragma No_Elaboration_Code_All;
    pragma Preelaborate;
 
-   Number_Of_Interrupts : constant := 66;
+   Number_Of_Interrupts : constant := 84;
 
    procedure PWR_Initialize;
 
