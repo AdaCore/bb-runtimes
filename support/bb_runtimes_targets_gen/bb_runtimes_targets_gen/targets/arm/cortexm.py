@@ -1135,8 +1135,6 @@ class Stm32(ArmV7MTarget):
                 "arm/stm32/stm32f303/setup_pll.adb",
                 "arm/stm32/stm32f303/setup_pll.ads",
                 "arm/stm32/stm32f303/s-stm32.ads",
-                #"arm/stm32/stm32f303/start-rom.S",
-                #"arm/stm32/stm32f303/start-ram.S"
                 )
         
         else:

@@ -24,7 +24,6 @@
 -- Extensive contributions were provided by Ada Core Technologies Inc.      --
 --                                                                          --
 ------------------------------------------------------------------------------
-
 with Ada.Unchecked_Conversion;
 
 with System.BB.Parameters;
@@ -66,70 +65,66 @@ package body System.STM32 is
          when SYSCLK_SRC_HSE =>
             Result.SYSCLK := Param.HSE_Clock;
 
-         --  for now we disable PLL as a source untill I have learned what
-         --  the fuck PLL even stands for
-         --  (I only know basic timers and watchdogs)
+         --  PLL as source
 
-         --  --  PLL as source
+         when SYSCLK_SRC_PLL =>
+            declare
+               Pllm   : constant UInt32 := UInt32 (RCC_Periph.CFGR.PLLMUL);
+               Pllsrc : constant UInt32 := UInt32 (RCC_Periph.CFGR.PLLSRC);
+               Plldiv : constant UInt32 :=
+                         UInt32 (RCC_Periph.CFGR2.PREDIV) + 1;
+               Input  : UInt32;
+               Mult   : UInt32;
 
-         --  when SYSCLK_SRC_PLL =>
-         --     declare
-         --       Pllm   : constant UInt32 := UInt32 (RCC_Periph.PLLCFGR.PLLM);
-         --       Plln   : constant UInt32 := UInt32 (RCC_Periph.PLLCFGR.PLLN);
-         --       Pllp   : constant UInt32 := UInt32 (RCC_Periph.PLLCFGR.PLLP);
-         --       Pllvco : UInt32;
+            begin
+               --  PLLMUL encoding:
+               --  0000 => x2
+               --  0001 => x3
+               --  ...
+               --  1110 => x16
+               --  1111 => x16
 
-         --     begin
-         --        case PLL_Source'Val (RCC_Periph.PLLCFGR.PLLSRC) is
-         --           when PLL_SRC_HSE =>
-         --              Pllvco := (Param.HSE_Clock / Pllm) * Plln;
-         --           when PLL_SRC_HSI =>
-         --              Pllvco := (Param.HSI_Clock / Pllm) * Plln;
-         --        end case;
+               Mult := (if Pllm = 15 then 16 else Pllm + 2);
 
-         --        Result.SYSCLK := Pllvco / ((Pllp + 1) * 2);
-         --     end;
-         --
+               if Pllsrc = 2 then
+                  --  HSE/PREDIV
+                  Input := Param.HSE_Clock / Plldiv;
+               elsif Pllsrc = 1 then
+                  --  HSI direct, used by some STM32F303xD/E configurations
+                  Input := Param.HSI_Clock;
+               else
+                  --  HSI/2
+                  Input := Param.HSI_Clock / 2;
+               end if;
 
-         when others => Result.SYSCLK := Param.HSE_Clock;
+               Result.SYSCLK := Input * Mult;
+            end;
       end case;
 
       declare
          function To_AHBP is new Ada.Unchecked_Conversion
-           (CFGR_HPRE_Field, AHB_Prescaler);
+           (UInt4, AHB_Prescaler);
          function To_APBP is new Ada.Unchecked_Conversion
-           (CFGR_PPRE_Element, APB_Prescaler);
+           (UInt3, APB_Prescaler);
 
          HPRE      : constant AHB_Prescaler := To_AHBP (RCC_Periph.CFGR.HPRE);
          HPRE_Div  : constant UInt32 := (if HPRE.Enabled
                                          then HPRE_Presc_Table (HPRE.Value)
                                          else 1);
-         PPRE1     : constant APB_Prescaler :=
+         PPRE      : constant APB_Prescaler :=
                       To_APBP (RCC_Periph.CFGR.PPRE.Arr (1));
-         PPRE1_Div : constant UInt32 := (if PPRE1.Enabled
-                                         then PPRE_Presc_Table (PPRE1.Value)
-                                         else 1);
-         PPRE2     : constant APB_Prescaler :=
-                      To_APBP (RCC_Periph.CFGR.PPRE.Arr (2));
-         PPRE2_Div : constant UInt32 := (if PPRE2.Enabled
-                                         then PPRE_Presc_Table (PPRE2.Value)
+         PPRE_Div  : constant UInt32 := (if PPRE.Enabled
+                                         then PPRE_Presc_Table (PPRE.Value)
                                          else 1);
 
       begin
          Result.HCLK  := Result.SYSCLK / HPRE_Div;
-         Result.PCLK1 := Result.HCLK / PPRE1_Div;
-         Result.PCLK2 := Result.HCLK / PPRE2_Div;
+         Result.PCLK1 := Result.HCLK / PPRE_Div;
 
-         if not PPRE1.Enabled then
+         if not PPRE.Enabled then
             Result.TIMCLK1 := Result.PCLK1;
          else
             Result.TIMCLK1 := Result.PCLK1 * 2;
-         end if;
-
-         if not PPRE2.Enabled then
-            Result.TIMCLK2 := Result.PCLK2;
-         else
-            Result.TIMCLK2 := Result.PCLK2 * 2;
          end if;
       end;
 

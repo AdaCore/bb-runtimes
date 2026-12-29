@@ -24,11 +24,8 @@
 -- Extensive contributions were provided by Ada Core Technologies Inc.      --
 --                                                                          --
 ------------------------------------------------------------------------------
-
---  This file provides register definitions for the STM32Fx (ARM Cortex M4/7)
+--  This file provides register definitions for the STM32F303 (ARM Cortex M4)
 --  microcontrollers from ST Microelectronics.
-
---  TODO: I have to port this file. But for now I hope that it will just work
 
 with Interfaces.STM32;
 
@@ -86,10 +83,19 @@ package System.STM32 is
 
    --  RCC constants
 
+   --  PLL source encoding:
+   --  0: HSI/2
+   --  2: HSE/PREDIV
+   --  The value 2 also works on F303xB/C because bit 15 is reserved and
+   --  remains zero.
+
    type PLL_Source is
      (PLL_SRC_HSI,
       PLL_SRC_HSE)
-     with Size => 1;
+     with Size => 2;
+   for PLL_Source use
+     (PLL_SRC_HSI => 0,
+      PLL_SRC_HSE => 2);
 
    type SYSCLK_Source is
      (SYSCLK_SRC_HSI,
@@ -128,75 +134,44 @@ package System.STM32 is
       Value   at 0 range 0 .. 1;
    end record;
 
-   type I2S_Clock_Selection is
-     (I2SSEL_PLL,
-      I2SSEL_CKIN)
-     with Size => 1;
-
-   type MCO1_Clock_Selection is
-     (MCO1SEL_HSI,
-      MCO1SEL_LSE,
-      MCO1SEL_HSE,
-      MCO1SEL_PLL)
-     with Size => 2;
-
-   type MCO2_Clock_Selection is
-     (MCO2SEL_SYSCLK,
-      MCO2SEL_PLLI2S,
-      MCO2SEL_HSE,
-      MCO2SEL_PLL)
-     with Size => 2;
-
-   type MCOx_Prescaler is
-     (MCOxPRE_DIV1,
-      MCOxPRE_DIV2,
-      MCOxPRE_DIV3,
-      MCOxPRE_DIV4,
-      MCOxPRE_DIV5)
+   type MCO_Clock_Selection is
+     (MCOSEL_DISABLED,
+      MCOSEL_LSI,
+      MCOSEL_LSE,
+      MCOSEL_SYSCLK,
+      MCOSEL_HSI,
+      MCOSEL_HSE,
+      MCOSEL_PLL)
      with Size => 3;
-   for MCOx_Prescaler use
-     (MCOxPRE_DIV1 => 0,
-      MCOxPRE_DIV2 => 2#100#,
-      MCOxPRE_DIV3 => 2#101#,
-      MCOxPRE_DIV4 => 2#110#,
-      MCOxPRE_DIV5 => 2#111#);
+   for MCO_Clock_Selection use
+     (MCOSEL_DISABLED => 0,
+      MCOSEL_LSI      => 2,
+      MCOSEL_LSE      => 3,
+      MCOSEL_SYSCLK   => 4,
+      MCOSEL_HSI      => 5,
+      MCOSEL_HSE      => 6,
+      MCOSEL_PLL      => 7);
 
-   --  Constants for RCC CR register
+   subtype PREDIV_Range is Integer range 1 .. 16;
+   subtype PLLMUL_Range is Integer range 2 .. 16;
 
-   subtype PLLM_Range is Integer range 2 .. 63;
-   subtype PLLN_Range is Integer range 50 .. 432;
-   subtype PLLP_Range is Integer range 2 .. 8
-     with Static_Predicate => (case PLLP_Range is
-                                 when 2 | 4 | 6 | 8 => True,
-                                 when others => False);
-   subtype PLLQ_Range is Integer range 2 .. 15;
-
-   subtype HSECLK_Range is Integer range   1_000_000 ..  26_000_000;
-   subtype PLLIN_Range  is Integer range     950_000 ..   2_000_000;
-   subtype PLLVC0_Range is Integer range 192_000_000 .. 432_000_000;
-   subtype PLLOUT_Range is Integer range  24_000_000 .. 216_000_000;
-   subtype SYSCLK_Range is Integer range           1 .. 216_000_000;
-   subtype HCLK_Range   is Integer range           1 .. 216_000_000;
-   subtype PCLK1_Range  is Integer range           1 ..  54_000_000;
-   subtype PCLK2_Range  is Integer range           1 .. 108_000_000;
-   subtype SPII2S_Range is Integer range           1 ..  37_500_000;
-   pragma Unreferenced (SPII2S_Range);
+   subtype HSECLK_Range is Integer range   4_000_000 ..  32_000_000;
+   subtype PLLCLK_Range is Integer range  16_000_000 ..  72_000_000;
+   subtype SYSCLK_Range is Integer range           1 ..  72_000_000;
+   subtype HCLK_Range   is Integer range           1 ..  72_000_000;
+   subtype PCLK1_Range  is Integer range           1 ..  36_000_000;
+   subtype PCLK2_Range  is Integer range           1 ..  72_000_000;
 
    --  These internal low and high speed clocks are fixed (do not modify)
 
-   HSICLK : constant := 16_000_000;
-   LSICLK : constant :=     32_000;
+   HSICLK : constant := 8_000_000;
+   LSICLK : constant :=     40_000;
+   LSECLK : constant :=     32_768;
 
    MCU_ID : MCU_ID_Register with Volatile,
                                  Address => System'To_Address (16#E004_2000#);
    --  Only 32-bits access supported (read-only)
 
-   --  It's a lot but well defined per 33.6.1
-   DEV_ID_STM32F303x6 : constant := 16#438#;
-   DEV_ID_STM32F303x8 : constant := 16#438#;
-   DEV_ID_STM32F303xB : constant := 16#422#;
-   DEV_ID_STM32F303xC : constant := 16#422#;
-   DEV_ID_STM32F303xD : constant := 16#446#;
-   DEV_ID_STM32F303xE : constant := 16#446#;
+   DEV_ID_STM32F30xxx : constant := 16#428#; --  STM32F30xxx/F39xxx
 
 end System.STM32;
