@@ -963,16 +963,21 @@ class Stm32CommonArchSupport(SourcesAndFlagsComponent):
 
         self.add_gnat_sources(
             "shared/s-bbpara__stm32f4.ads",
-            "arm/stm32/s-stm32.ads",
             "arm/stm32/start-rom.S",
             "arm/stm32/start-ram.S",
             "arm/stm32/start-common.S",
-            "arm/stm32/setup_pll.adb",
-            "arm/stm32/setup_pll.ads",
+            #"arm/stm32/s-stm32.ads",
+            #"arm/stm32/setup_pll.adb",
+            #"arm/stm32/setup_pll.ads",
         )
 
 
 stm32_board_configuration = {
+    "stm32f303disco": {
+        "STM32_Main_Clock_Frequency": "72_000_000",
+        "STM32_HSE_Clock_Frequency": "8_000_000",
+        "STM32_FLASH_Latency": "5",
+    },
     "stm32f4": {
         "STM32_Main_Clock_Frequency": "168_000_000",
         "STM32_HSE_Clock_Frequency": "8_000_000",
@@ -1049,7 +1054,9 @@ class Stm32(ArmV7MTarget):
 
     @property
     def cortex(self) -> str:
-        if self.mcu.startswith("stm32f4"):
+        if self.mcu.startswith("stm32f3"):
+            return "cortex-m4"
+        elif self.mcu.startswith("stm32f4"):
             return "cortex-m4"
         elif self.mcu.startswith("stm32f7"):
             return "cortex-m7"
@@ -1067,7 +1074,9 @@ class Stm32(ArmV7MTarget):
 
     def __init__(self, board: str) -> None:
         self.board = board
-        if self.board in ["stm32f4", "feather_stm32f405"]:
+        if self.board in ["stm32f303disco"]:
+            self.mcu = "stm32f303"
+        elif self.board in ["stm32f4", "feather_stm32f405"]:
             self.mcu = "stm32f40x"
         elif self.board in ["nucleo_f401re"]:
             self.mcu = "stm32f401"
@@ -1120,6 +1129,22 @@ class Stm32(ArmV7MTarget):
 
         self.add_gnat_source("arm/stm32/s-bbbopa.ads.tmpl")
 
+        if self.mcu in ["stm32f303"]:
+            self.add_gnat_sources(
+                "arm/stm32/stm32f303/s-stm32.adb",
+                "arm/stm32/stm32f303/setup_pll.adb",
+                "arm/stm32/stm32f303/setup_pll.ads",
+                "arm/stm32/stm32f303/s-stm32.ads",
+                )
+        
+        else:
+            self.add_gnat_sources(
+                "arm/stm32/s-stm32.ads",
+                "arm/stm32/setup_pll.adb",
+                "arm/stm32/setup_pll.ads",
+            )
+
+
         if self.mcu in ["stm32f40x"]:
             self.add_gnat_source("arm/stm32/stm32f40x/s-stm32.adb")
 
@@ -1132,7 +1157,6 @@ class Stm32(ArmV7MTarget):
         elif self.mcu in ["stm32f7x", "stm32f7x9"]:
             self.add_gnat_source("arm/stm32/stm32f7x/s-stm32.adb")
 
-        # tasking support
         self.add_gnarl_sources(
             f"arm/stm32/{self.mcu}/svd/handler.S",
             f"arm/stm32/{self.mcu}/svd/a-intnam.ads",
