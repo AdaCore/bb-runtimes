@@ -172,6 +172,12 @@ package System.STM32 is
                                  Address => System'To_Address (16#E004_2000#);
    --  Only 32-bits access supported (read-only)
 
-   DEV_ID_STM32F30xxx : constant := 16#428#; --  STM32F30xxx/F39xxx
+   --  It's a lot but well defined per 33.6.1
+   DEV_ID_STM32F303xB : constant := 16#422#;
+   DEV_ID_STM32F303xC : constant := 16#422#;
+   DEV_ID_STM32F303x6 : constant := 16#438#;
+   DEV_ID_STM32F303x8 : constant := 16#438#;
+   DEV_ID_STM32F303xD : constant := 16#446#;
+   DEV_ID_STM32F303xE : constant := 16#446#;
 
 end System.STM32;
